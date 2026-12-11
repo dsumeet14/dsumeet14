@@ -162,9 +162,10 @@ def about(theme: str) -> Svg:
                extra=' fill-opacity=".75"')
         s.add("</g>")
         s.defs.append(f'<clipPath id="ln{i}"><rect x="{CODE_X - 2}" y="{y - 18}" '
-                      f'width="{lw + 6}" height="{LH}" style="transform-box:fill-box;'
+                      f'width="{lw + 12}" height="{LH}" style="transform-box:fill-box;'
                       f'transform-origin:left center;animation:type {du:.2f}s '
-                      f'steps({max(1, len(line))}) {st:.2f}s both"/></clipPath>')
+                      # jump-start: Chrome can leave a clip one step short with jump-end
+                      f'steps({max(1, len(line))},jump-start) {st:.2f}s both"/></clipPath>')
         s.add(f'<g clip-path="url(#ln{i})">')
         s.rich(CODE_X, y, tokenize(line, t), font="mono", size=SIZE)
         s.add("</g>")

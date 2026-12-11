@@ -32,13 +32,13 @@ VALET = dict(
 PRODUCTS = [
     dict(name="PMS", tag="CREATED",
          desc="Built the app, the web dashboard and the API behind them.",
-         stack=[("APP", ["Flutter"]), ("WEB", ["React"]), ("API", ["Node", "TS"]), ("DB", ["MySQL"])]),
+         stack=[("APP", ["Flutter"]), ("WEB", ["React"]), ("API", ["Node \u00b7 TS"]), ("DB", ["MySQL"])]),
     dict(name="Sahay", tag="CREATED",
          desc="Built the mobile app, the web dashboard and the API.",
-         stack=[("APP", ["React Native"]), ("WEB", ["React"]), ("API", ["Node", "TS"]), ("DB", ["MySQL"])]),
+         stack=[("APP", ["React Native"]), ("WEB", ["React"]), ("API", ["Node \u00b7 TS"]), ("DB", ["MySQL"])]),
     dict(name="Parkomate website", tag="CREATED",
          desc="The company site, with a dedicated CMS and admin panel.",
-         stack=[("WEB", ["Next.js", "React"]), ("CMS", ["CMS", "Admin panel"]), ("API", ["Node", "TS"]),
+         stack=[("WEB", ["Next.js", "React"]), ("ADMIN", ["CMS", "Admin panel"]), ("API", ["Node \u00b7 TS"]),
                 ("DB", ["MySQL"])]),
 ]
 
@@ -190,7 +190,7 @@ def _product(s: Svg, p: dict, x: float, y: float, w: float, delay: float) -> flo
     h = 206
     _open(s, s.rise(delay), x, y)
     s.rect(0, 0, w, h, rx=12, fill=t["raised"], stroke=t["line2"])
-    nw = s.text(17, 36, p["name"], font="sans6", size=18.5, tracking=-0.01)
+    nw = s.text(17, 36, p["name"], font="sans6", size=17.5, tracking=-0.01)
     tw = measure(p["tag"], "mono5", 10, 0.12)
     assert 17 + nw + 12 + tw <= w - 17, f"{p['name']} header overflows"
     s.text(w - 17, 34.5, p["tag"], font="mono5", size=10, fill=t["accent_text"], anchor="end", tracking=0.12)
