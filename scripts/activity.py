@@ -91,12 +91,14 @@ def card(theme: str, stats: dict | None, today: date | None) -> Svg:
         x = 32 + i * col + (0 if i == 0 else 24)
         if i:
             s.add(f'<line x1="{32 + i * col}" y1="28" x2="{32 + i * col}" y2="96" stroke="{t["line"]}"/>')
+        s.add(f'<g class="{s.rise(0.1 + i * 0.1)}">')
         s.text(x, 44, label, font="mono", size=11.5, fill=t["text3"], tracking=0.14)
         nw = s.text(x - 1, 88, num, font="sans6", size=36, tracking=-0.02)
         if unit:
             s.text(x + nw + 6, 88, unit, font="sans", size=14, fill=t["text2"])
         if i == 3 and stats and stats["current"]:
             live_dot(s, x + measure(label, "mono", 11.5, 0.14) + 8, 40, r=3)
+        s.add("</g>")
     s.add(f'<line x1="32" y1="114.5" x2="828" y2="114.5" stroke="{t["line"]}"/>')
     s.text(32, 136, "LAST 12 MONTHS", font="mono", size=11.5, fill=t["text3"], tracking=0.14)
     stamp = f"UPDATED {today.strftime('%d %b %Y').upper()}" if today else "UPDATES DAILY"

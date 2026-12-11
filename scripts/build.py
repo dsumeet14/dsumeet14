@@ -9,6 +9,9 @@ Each asset is written in a dark and a light version (assets/<name>-<theme>.svg).
 
 from __future__ import annotations
 
+from card_about import about
+from card_domains import domains
+from card_parkomate import parkomate
 from design import Svg, THEMES, chip, crop_marks, dot_grid, live_dot, measure, wrap
 
 # --------------------------------------------------------------------------
@@ -17,7 +20,7 @@ from design import Svg, THEMES, chip, crop_marks, dot_grid, live_dot, measure, w
 
 NAME = "Sumeet Dube"
 EYEBROW = "SOFTWARE DEVELOPER · MUMBAI, INDIA"
-STATUS = "Leading development at Parkomate"
+STATUS = "Open to paid open source & contract work"
 TAGLINE = "I own products end to end, from the first sketch to the server they run on."
 PIPELINE = [
     ("01", "IDEATE", "scope the problem"),
@@ -26,11 +29,14 @@ PIPELINE = [
     ("04", "SHIP", "deploy and run it"),
 ]
 
-SECTIONS = {
-    "now": ("01", "NOW", "Building Parkomate"),
-    "work": ("02", "WORK", "Selected projects"),
-    "stack": ("03", "STACK", "What I build with"),
-    "activity": ("04", "ACTIVITY", "On GitHub"),
+SECTIONS = {  # README order
+    "about": ("01", "ABOUT", "About me"),
+    "now": ("02", "NOW", "At Parkomate"),
+    "focus": ("03", "FOCUS", "What I work on"),
+    "stack": ("04", "STACK", "What I build with"),
+    "oss": ("05", "UPSTREAM", "Open source"),
+    "work": ("06", "PROJECTS", "Side projects and client work"),
+    "activity": ("07", "ACTIVITY", "On GitHub"),
 }
 
 BUTTONS = [
@@ -39,23 +45,6 @@ BUTTONS = [
     ("email", "Email", "mail", False),
 ]
 
-PARKOMATE = dict(
-    eyebrow="MULTI-TENANT VALET MANAGEMENT PLATFORM",
-    status="live across multiple sites",
-    clients=[
-        ("Valet app", "flutter · on-device anpr"),
-        ("Admin console", "web · real-time state"),
-        ("Customer view", "web · live vehicle status"),
-    ],
-    api=("REST API", "node.js", ["auth", "check-in", "status sync", "check-out"]),
-    db=("MySQL", "tenant per site", ["site_a", "site_b", "site_c"]),
-    infra=("LINUX VPS", "node.js · mysql · subdomain routing · process management"),
-    metrics=[
-        ("1,000+", "vehicle check-ins and check-outs per site, every day"),
-        ("On-device", "number-plate recognition with ML Kit, no network needed"),
-        ("Multi-site", "every location runs as its own tenant with isolated data"),
-    ],
-)
 
 PROJECTS = [
     dict(
@@ -93,10 +82,10 @@ PROJECTS = [
 ]
 
 STACK = [
-    ("LANGUAGES", ["Java", "Python", "C++", "JavaScript", "PHP", "Dart"]),
-    ("CLIENT", ["Flutter", "ML Kit", "HTML", "CSS"]),
-    ("SERVICES", ["Node.js", "REST APIs", "Concurrent request handling"]),
-    ("DATA", ["MySQL", "SQLite"]),
+    ("LANGUAGES", ["TypeScript", "JavaScript", "Dart", "Python", "Java", "PHP", "C++"]),
+    ("BACKEND", ["Node.js", "NestJS", "REST APIs", "MySQL", "SQLite"]),
+    ("WEB", ["React", "Next.js", "HTML", "CSS"]),
+    ("MOBILE", ["Flutter", "React Native", "ML Kit"]),
     ("INFRA", ["Linux", "Docker", "VPS", "Cloudflare Tunnel", "Self-hosted NAS"]),
     ("ML", ["PyTorch", "VGG16", "CNN classifiers"]),
 ]
@@ -124,17 +113,26 @@ def hero(theme: str) -> Svg:
     crop_marks(s)
 
     # eyebrow + status
+    s.add(f'<g class="{s.rise(0.05)}">')
     s.rect(48, 52, 7, 7, fill=t["accent"])
     s.text(64, 60, EYEBROW, font="mono", size=12, fill=t["text3"], tracking=0.14)
+    s.add("</g>")
     sw = measure(STATUS, "mono", 12) + 44
     px = 812 - sw
+    s.add(f'<g class="{s.rise(0.25)}">')
     s.rect(px, 41, sw, 28, rx=14, fill=t["sunken"], stroke=t["line2"])
     live_dot(s, px + 16, 55)
     s.text(px + 30, 59.5, STATUS, font="mono", size=12, fill=t["text2"])
+    s.add("</g>")
 
     # name + tagline
+    s.add(f'<g class="{s.rise(0.12, dur=0.9, dy=14)}">')
     s.text(45, 142, NAME, font="sans6", size=70, tracking=-0.03)
+    s.add("</g>")
+    s.add(f'<g class="{s.rise(0.3)}">')
     s.text(48, 182, TAGLINE, font="sans", size=19, fill=t["text2"])
+    s.add("</g>")
+    s.add(f'<g class="{s.rise(0.45)}">')
 
     # pipeline: ideate -> architect -> build -> ship
     x0, x1, ty = 48, 812, 232
@@ -177,6 +175,7 @@ def hero(theme: str) -> Svg:
     s.css.extend(css)
     s.add(f'<g class="pulse motion"><circle cx="{x0}" cy="{ty}" r="11" fill="{t["accent"]}" '
           f'fill-opacity=".18"/><circle cx="{x0}" cy="{ty}" r="4" fill="{t["accent"]}"/></g>')
+    s.add("</g>")
     return s
 
 
@@ -211,141 +210,30 @@ def button(theme: str, label: str, icon: str, primary: bool) -> Svg:
 
 def section(theme: str, key: str) -> Svg:
     num, label, title = SECTIONS[key]
+    order = list(SECTIONS).index(key)
     top = 36  # breathing room above the rule, baked in so spacing never depends on the renderer
     s = Svg(W, top + 76, f"{num}. {title}", theme)
     t = s.t
     s.add(f'<line x1="0" y1="{top + 0.5}" x2="{W}" y2="{top + 0.5}" stroke="{t["line2"]}"/>')
-    s.add(f'<line x1="0" y1="{top + 1}" x2="28" y2="{top + 1}" stroke="{t["accent"]}" stroke-width="2"/>')
+    s.css.append(
+        "@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}"
+        ".bar{transform-box:fill-box;transform-origin:left;animation:draw .8s cubic-bezier(.2,.7,.2,1) .1s both}"
+        # a short signal travels the rule, then rests; sections are offset so they cascade
+        "@keyframes signal{0%{transform:translateX(-80px);opacity:0}4%{opacity:1}"
+        "34%{transform:translateX(880px);opacity:1}36%,100%{transform:translateX(880px);opacity:0}}"
+        f".signal{{animation:signal 7s linear {1.2 + order * 0.45:.2f}s infinite both}}"
+    )
+    s.defs.append(f'<linearGradient id="sig" x1="0" x2="1"><stop offset="0" stop-color="{t["accent"]}" stop-opacity="0"/>'
+                  f'<stop offset="1" stop-color="{t["accent"]}"/></linearGradient>')
+    s.add(f'<rect class="bar" x="0" y="{top}" width="28" height="2" fill="{t["accent"]}"/>')
+    s.add(f'<rect class="signal motion" x="0" y="{top}" width="72" height="1.5" fill="url(#sig)"/>')
+    s.add(f'<g class="{s.rise(0.15)}">')
     nw = s.text(0, top + 30, num, font="mono5", size=12, fill=t["accent_text"], tracking=0.14)
     s.text(nw + 10, top + 30, label, font="mono", size=12, fill=t["text3"], tracking=0.14)
+    s.add("</g>")
+    s.add(f'<g class="{s.rise(0.25)}">')
     s.text(-1, top + 64, title, font="sans6", size=28, tracking=-0.015)
-    return s
-
-
-def lock(x, y, color) -> str:
-    return (f'<g transform="translate({x} {y})" fill="none" stroke="{color}" stroke-width="1.2">'
-            f'<rect x=".5" y="4.5" width="8" height="6" rx="1.2"/><path d="M2.3 4.5V3a2.2 2.2 0 0 1 4.4 0v1.5"/></g>')
-
-
-def parkomate(theme: str) -> Svg:
-    p = PARKOMATE
-    s = Svg(W, 470, "Parkomate system overview: Flutter valet app with on-device number-plate "
-            "recognition, admin console and customer view talk to a Node.js REST API (auth, check-in, "
-            "status sync, check-out) backed by MySQL with one tenant per site, deployed on a Linux VPS. "
-            "Handles 1,000+ check-ins and check-outs per site per day.", theme)
-    t = s.t
-    s.panel()
-    dot_grid(s, "pg", fade_cx=0.5, fade_cy=0.35, fade_r=0.7)
-    s.text(32, 44, p["eyebrow"], font="mono", size=11.5, fill=t["text3"], tracking=0.14)
-    sw = measure(p["status"], "mono", 11.5) + 22
-    live_dot(s, 828 - sw + 4, 40, r=3)
-    s.text(828, 44, p["status"], font="mono", size=11.5, fill=t["text2"], anchor="end")
-
-    dur = "5s"
-
-    def flash(x, y, w, h, times, values):
-        s.add(f'<rect class="motion" x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="none" '
-              f'stroke="{t["accent"]}" stroke-width="1.5" opacity="0">'
-              f'<animate attributeName="opacity" values="{values}" keyTimes="{times}" dur="{dur}" '
-              f'repeatCount="indefinite"/></rect>')
-
-    def box(x, y, w, h):
-        s.rect(x, y, w, h, rx=8, fill=t["raised"], stroke=t["line2"])
-
-    # clients
-    cx, cw, ch = 32, 232, 58
-    cys = [80, 152, 224]
-    for (title, sub), y in zip(p["clients"], cys):
-        box(cx, y, cw, ch)
-        s.text(cx + 16, y + 25, title, font="sans5", size=15)
-        s.text(cx + 16, y + 44, sub, font="mono", size=11, fill=t["text3"])
-
-    # api
-    ax, ay, aw, ah = 340, 116, 196, 130
-    box(ax, ay, aw, ah)
-    s.text(ax + 16, ay + 26, p["api"][0], font="sans5", size=15)
-    s.text(ax + aw - 16, ay + 26, p["api"][1], font="mono", size=11, fill=t["text3"], anchor="end")
-    s.add(f'<line x1="{ax + 16}" y1="{ay + 38.5}" x2="{ax + aw - 16}" y2="{ay + 38.5}" stroke="{t["line"]}"/>')
-    for i, step in enumerate(p["api"][2]):
-        yy = ay + 60 + i * 19
-        s.add(f'<circle cx="{ax + 21}" cy="{yy - 4}" r="2.2" fill="none" stroke="{t["accent"]}" stroke-width="1.2"/>')
-        s.text(ax + 32, yy, step, font="mono", size=11.5, fill=t["text2"])
-    s.add(f'<line x1="{ax + 21}" y1="{ay + 58}" x2="{ax + 21}" y2="{ay + 52 + 3 * 19}" '
-          f'stroke="{t["line2"]}" stroke-dasharray="2 2"/>')
-
-    # db
-    dx, dy, dw, dh = 612, 96, 216, 170
-    box(dx, dy, dw, dh)
-    s.text(dx + 16, dy + 26, p["db"][0], font="sans5", size=15)
-    s.text(dx + dw - 16, dy + 26, p["db"][1], font="mono", size=11, fill=t["text3"], anchor="end")
-    for i, site in enumerate(p["db"][2]):
-        ry = dy + 42 + i * 38
-        s.rect(dx + 14, ry, dw - 28, 30, rx=6, fill=t["sunken"], stroke=t["line"])
-        s.text(dx + 28, ry + 19.5, site, font="mono", size=11.5, fill=t["text2"])
-        s.add(lock(dx + dw - 36, ry + 9, t["text3"]))
-
-    # edges
-    api_cy = ay + ah / 2
-    ports = [api_cy - 22, api_cy, api_cy + 22]
-    paths = []
-    for i, (y, py) in enumerate(zip(cys, ports)):
-        cy = y + ch / 2
-        d = f"M{cx + cw} {cy}C{cx + cw + 40} {cy} {ax - 40} {py} {ax} {py}"
-        paths.append(d)
-        s.defs.append(f'<path id="e{i}" d="{d}"/>')
-        s.add(f'<path d="{d}" fill="none" stroke="{t["line2"]}" stroke-width="1.2"/>')
-    s.defs.append(f'<path id="e3" d="M{ax + aw} {api_cy}H{dx}"/>')
-    s.add(f'<path d="M{ax + aw} {api_cy}H{dx}" fill="none" stroke="{t["line2"]}" stroke-width="1.2"/>')
-    for x, y in [(cx + cw, cys[0] + ch / 2), (cx + cw, cys[1] + ch / 2), (cx + cw, cys[2] + ch / 2),
-                 (ax, ports[0]), (ax, ports[1]), (ax, ports[2]), (ax + aw, api_cy), (dx, api_cy)]:
-        s.add(f'<circle cx="{x}" cy="{y}" r="2.5" fill="{t["panel"]}" stroke="{t["text3"]}" stroke-width="1.2"/>')
-
-    # request -> write -> ack -> fan-out, one 5s loop
-    def packet(path_id, t0, t1, reverse=False):
-        kp = "1;1;0;0" if reverse else "0;0;1;1"
-        s.add(
-            f'<g class="motion" opacity="0"><circle r="7" fill="{t["accent"]}" fill-opacity=".2"/>'
-            f'<circle r="3.2" fill="{t["accent"]}"/>'
-            f'<animateMotion dur="{dur}" repeatCount="indefinite" keyPoints="{kp}" '
-            f'keyTimes="0;{t0};{t1};1" calcMode="linear"><mpath href="#{path_id}"/></animateMotion>'
-            f'<animate attributeName="opacity" values="0;0;1;1;0;0" '
-            f'keyTimes="0;{t0};{t0 + 0.01:.2f};{t1};{t1 + 0.01:.2f};1" dur="{dur}" repeatCount="indefinite"/></g>'
-        )
-
-    flash(cx, cys[0], cw, ch, "0;0.02;0.06;0.12;1", "0;0;1;0;0")
-    packet("e0", 0.04, 0.2)
-    flash(ax, ay, aw, ah, "0;0.19;0.23;0.31;0.53;0.57;0.66;1", "0;0;1;0;0;1;0;0")
-    packet("e3", 0.26, 0.37)
-    flash(dx, dy, dw, dh, "0;0.36;0.4;0.5;1", "0;0;1;0;0")
-    s.add(f'<rect class="motion" x="{dx + 14}" y="{dy + 42}" width="{dw - 28}" height="30" rx="6" '
-          f'fill="{t["accent"]}" opacity="0"><animate attributeName="opacity" values="0;0;.14;0;0" '
-          f'keyTimes="0;0.36;0.4;0.52;1" dur="{dur}" repeatCount="indefinite"/></rect>')
-    packet("e3", 0.42, 0.52, reverse=True)
-    for i in range(3):
-        packet(f"e{i}", 0.6, 0.78, reverse=True)
-    for y in cys:
-        flash(cx, y, cw, ch, "0;0.77;0.8;0.9;1", "0;0;1;0;0")
-
-    # infra band
-    iy = 292
-    s.rect(32, iy, 796, 36, rx=8, fill="none", stroke=t["line2"], extra=' stroke-dasharray="3 3"')
-    lw = s.text(48, iy + 22.5, p["infra"][0], font="mono5", size=11.5, fill=t["text2"], tracking=0.12)
-    s.text(48 + lw + 12, iy + 22.5, p["infra"][1], font="mono", size=11.5, fill=t["text3"])
-    for x in (ax + aw / 2, dx + dw / 2):
-        top = ay + ah if x < dx else dy + dh
-        s.add(f'<line x1="{x}" y1="{top}" x2="{x}" y2="{iy}" stroke="{t["line2"]}" stroke-dasharray="3 3"/>')
-
-    # metrics
-    my = 352
-    s.add(f'<line x1="32" y1="{my}" x2="828" y2="{my}" stroke="{t["line"]}"/>')
-    colw = 796 / 3
-    for i, (big, label) in enumerate(p["metrics"]):
-        x = 32 + i * colw + (0 if i == 0 else 24)
-        if i:
-            s.add(f'<line x1="{32 + i * colw}" y1="{my + 24}" x2="{32 + i * colw}" y2="{my + 92}" stroke="{t["line"]}"/>')
-        s.text(x - 1, my + 50, big, font="sans6", size=32, tracking=-0.02)
-        for j, line in enumerate(wrap(label, "sans", 14, colw - 48)):
-            s.text(x, my + 76 + j * 20, line, font="sans", size=14, fill=t["text2"])
+    s.add("</g>")
     return s
 
 
@@ -361,7 +249,11 @@ def project(theme: str, p: dict, side: str) -> Svg:
     ox = 0 if side == "l" else GAP // 2
     s.add(f'<g transform="translate({ox} 0)">')
     s.rect(0.5, 0.5, cw - 1, ch - 1, rx=12, fill=t["panel"], stroke=t["line"])
-    s.text(24, 40, p["kicker"], font="mono5", size=11.5, fill=t["accent_text"], tracking=0.12)
+    kx = 24
+    if p["kicker"].startswith("LIVE"):
+        live_dot(s, 27, 36, r=3)
+        kx = 38
+    s.text(kx, 40, p["kicker"], font="mono5", size=11.5, fill=t["accent_text"], tracking=0.12)
     s.add(f'<path d="M{cw - 34} 44l9-9m-6.5 0h6.5v6.5" fill="none" stroke="{t["text3"]}" stroke-width="1.5" '
           f'stroke-linecap="round" stroke-linejoin="round"/>')
     s.text(23, 74, p["title"], font="sans6", size=21, tracking=-0.01)
@@ -383,11 +275,17 @@ def stack(theme: str) -> Svg:
     t = s.t
     s.panel()
     spine_x = 52
-    s.add(f'<line x1="{spine_x}" y1="{top + row_h / 2}" x2="{spine_x}" '
-          f'y2="{h - top - row_h / 2}" stroke="{t["line2"]}"/>')
+    y_top, y_bot = top + row_h / 2, h - top - row_h / 2
+    s.add(f'<line x1="{spine_x}" y1="{y_top}" x2="{spine_x}" y2="{y_bot}" stroke="{t["line2"]}"/>')
+    s.css.append(
+        f"@keyframes down{{0%{{transform:translateY(0);opacity:0}}8%{{opacity:1}}"
+        f"60%{{transform:translateY({y_bot - y_top}px);opacity:1}}66%,100%{{transform:translateY({y_bot - y_top}px);opacity:0}}}}"
+        ".down{animation:down 6s cubic-bezier(.45,0,.55,1) 1.5s infinite both}"
+    )
     for i, (label, items) in enumerate(STACK):
         y = top + i * (row_h + gap)
         cy = y + row_h / 2
+        s.add(f'<g class="{s.rise(0.1 + i * 0.08)}">')
         s.rect(32, y, 796, row_h, rx=10, fill=t["raised"] if i else t["sunken"], stroke=t["line"])
         s.add(f'<circle cx="{spine_x}" cy="{cy}" r="4" fill="{t["panel"]}" stroke="{t["accent"]}" stroke-width="1.5"/>')
         s.text(70, cy + 4.2, label, font="mono5", size=11.5, fill=t["text3"], tracking=0.14)
@@ -396,6 +294,9 @@ def stack(theme: str) -> Svg:
             x += chip(s, x, cy - 14, item, font="sans5", size=13.5, h=28, pad=11,
                       color=t["text"], fill=t["panel"]) + 8
         assert x < 828, (label, x)
+        s.add("</g>")
+    s.add(f'<g class="down motion"><circle cx="{spine_x}" cy="{y_top}" r="7" fill="{t["accent"]}" fill-opacity=".2"/>'
+          f'<circle cx="{spine_x}" cy="{y_top}" r="2.5" fill="{t["accent"]}"/></g>')
     return s
 
 
@@ -417,7 +318,9 @@ def main() -> None:
             written.append(button(theme, label, icon, primary).save(f"btn-{slug}"))
         for key in SECTIONS:
             written.append(section(theme, key).save(f"h-{key}"))
+        written.append(about(theme).save("about"))
         written.append(parkomate(theme).save("parkomate"))
+        written.append(domains(theme).save("domains"))
         for i, p in enumerate(PROJECTS):
             written.append(project(theme, p, "lr"[i % 2]).save(f"project-{p['slug']}"))
         written.append(stack(theme).save("stack"))

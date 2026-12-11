@@ -40,6 +40,13 @@ THEMES = {
         accent_text="#00ffc6",
         accent_ink="#03201a",   # text on an accent fill
         glow_op=0.11,
+        # code syntax (about card)
+        code_kw="#8fb3ff",
+        code_str="#7dffd9",
+        code_num="#ffcf70",
+        code_prop="#e9f0ed",
+        code_punct="#7a8984",
+        code_comment="#6c7a75",
     ),
     "light": dict(
         panel="#f7f9f8",
@@ -56,6 +63,12 @@ THEMES = {
         accent_text="#007a5c",
         accent_ink="#ffffff",
         glow_op=0.10,
+        code_kw="#2f55c4",
+        code_str="#007a5c",
+        code_num="#9a5800",
+        code_prop="#0b1512",
+        code_punct="#5f6d68",
+        code_comment="#6a7873",
     ),
 }
 
@@ -165,6 +178,34 @@ class Svg:
         self.add(f'<text x="{x:.1f}" y="{y:.1f}"{c} font-size="{size}" fill="{fill}"'
                  f'{ls}{an}{extra}>{escape(s, quote=False)}</text>')
         return measure(s, font, size, tracking)
+
+    def rich(self, x, y, tokens, font="mono", size=13.5, extra="") -> float:
+        """One line of mixed-colour text, e.g. syntax-highlighted code.
+
+        `tokens` is a list of (text, colour) pairs drawn as <tspan>s; spaces are
+        preserved. Returns the advance width of the whole line.
+        """
+        spans, total = [], ""
+        for txt, colour in tokens:
+            self.used.setdefault(font, set()).update(txt)
+            spans.append(f'<tspan fill="{colour}">{escape(txt, quote=False)}</tspan>')
+            total += txt
+        self.add(f'<text x="{x:.1f}" y="{y:.1f}" class="f-{font}" font-size="{size}" '
+                 f'xml:space="preserve" style="white-space:pre"{extra}>{"".join(spans)}</text>')
+        return measure(total, font, size)
+
+    def rise(self, delay: float, dur: float = 0.7, dy: float = 10) -> str:
+        """Class name for a one-shot fade-up on load, starting after `delay` seconds.
+
+        Wrap elements in <g class="..."> to use it. With reduced motion the
+        animation is dropped and the element simply shows in its final state.
+        """
+        key = f"rise-{int(delay * 1000)}-{int(dur * 1000)}-{int(dy)}"
+        rule = (f"@keyframes {key}{{from{{opacity:0;transform:translateY({dy}px)}}to{{opacity:1;transform:none}}}}"
+                f".{key}{{animation:{key} {dur}s cubic-bezier(.2,.7,.2,1) {delay}s both}}")
+        if rule not in self.css:
+            self.css.append(rule)
+        return key
 
     def rect(self, x, y, w, h, rx=0, fill="none", stroke=None, sw=1, extra=""):
         st = f' stroke="{stroke}" stroke-width="{sw}"' if stroke else ""

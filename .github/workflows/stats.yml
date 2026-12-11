@@ -1,6 +1,7 @@
-name: Update activity card
+name: Update activity and open-source cards
 
-# Renders assets/activity-{dark,light}.svg from the contribution calendar.
+# Renders assets/activity-{dark,light}.svg from the contribution calendar and
+# assets/oss-*.svg from my public pull requests to other projects.
 # Uses only the built-in GITHUB_TOKEN (the same data the snake reads).
 
 on:
@@ -39,11 +40,18 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Render open-source rows
+        # A search hiccup should not block the activity card from updating.
+        continue-on-error: true
+        run: python scripts/opensource.py "${{ github.repository_owner }}"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/activity-*.svg
+          git add assets/
           git diff --cached --quiet && exit 0
-          git commit -m "Update activity card [skip ci]"
+          git commit -m "Update activity and open-source cards [skip ci]"
           git push
