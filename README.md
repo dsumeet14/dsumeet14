@@ -1,111 +1,88 @@
-<div align="center">
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <img src="assets/hero-light.svg" width="100%" alt="Sumeet Dube, software developer in Mumbai. I own products end to end, from the first sketch to the server they run on. Ideate, architect, build, ship.">
+  </picture>
+</p>
 
-# Hey, I'm Sumeet Dube 👋
+<p>
+  <a href="https://sumeetdube.in"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img src="assets/btn-portfolio-light.svg" height="44" alt="Portfolio: sumeetdube.in"></picture></a>&nbsp;
+  <a href="https://www.linkedin.com/in/sumeetdube"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" height="44" alt="LinkedIn: sumeetdube"></picture></a>&nbsp;
+  <a href="mailto:Sumeetdube7@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" height="44" alt="Email: Sumeetdube7@gmail.com"></picture></a>
+</p>
 
-**Software Developer from Mumbai — I ideate, architect, build, and ship.**
+I'm a software developer in Mumbai. I work across the whole stack, from backend services and databases to Flutter apps, web front ends and the Linux servers underneath, and I do my best work when I can see a product through from the first idea to production.
 
-[![Portfolio](https://img.shields.io/badge/🌐_Portfolio-sumeetdube.in-00ffc6?style=for-the-badge&labelColor=0f0f0f)](https://sumeetdube.in)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-sumeetdube-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/sumeetdube)
-[![Email](https://img.shields.io/badge/Email-Sumeetdube7@gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:Sumeetdube7@gmail.com)
+Outside work, I self-host my own projects on a personal NAS, because I like owning the whole pipeline.
 
-<a href="https://sumeetdube.in">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=00FFC6&center=true&vCenter=true&width=520&lines=Software+Developer;Backend+%7C+Frontend+%7C+Mobile+%7C+DevOps;Ideate.+Architect.+Build.+Ship.;Leading+Development+at+Parkomate" alt="Typing SVG" />
-</a>
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/h-now-dark.svg">
+    <img src="assets/h-now-light.svg" width="100%" alt="01. Building Parkomate">
+  </picture>
+</p>
 
-![Profile Views](https://komarev.com/ghpvc/?username=dsumeet14&color=00ffc6&style=flat-square&label=Profile+Views)
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/parkomate-dark.svg">
+    <img src="assets/parkomate-light.svg" width="100%" alt="Parkomate system overview. A Flutter valet app with on-device number-plate recognition, an admin console and a customer view all talk to a Node.js REST API that handles auth, check-in, status sync and check-out. MySQL stores each site as its own tenant. Everything runs on a Linux VPS. The platform handles 1,000+ check-ins and check-outs per site per day across multiple live sites.">
+  </picture>
+</p>
 
-</div>
+I lead software development at Parkomate Solutions and built this platform from a blank page. I designed the services, the database schema and the way clients talk to the server. I wrote the REST API that takes a car from check-in to check-out, and the Flutter app that reads number plates on the phone. I also deploy it and keep it running.
 
----
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/h-work-dark.svg">
+    <img src="assets/h-work-light.svg" width="100%" alt="02. Selected projects">
+  </picture>
+</p>
 
-I'm a Software Developer who works across the entire stack — backend, frontend, mobile apps, databases, and deployment. I don't just write code; I ideate products from scratch, design the architecture, decide the tech stack, and ship to production. Currently leading software development at **Parkomate Solutions**, where I built the entire platform end-to-end — from system design to live deployment across multiple sites. I also self-host my own infrastructure on a personal NAS because I like owning the full pipeline.
+<p>
+  <a href="https://sumeetdube.in"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-interview-dark.svg"><img src="assets/project-interview-light.svg" width="50%" alt="AI Interview Simulator: an interview chatbot with session management, prompt orchestration and streamed responses, self-hosted on a NAS behind Cloudflare Tunnel. Try it on sumeetdube.in."></picture></a><a href="https://sumeetdube.in"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-ayurom-dark.svg"><img src="assets/project-ayurom-light.svg" width="50%" alt="Ayurom LLP, client work: built and shipped their website, moved the domain, DNS and HTTPS onto self-hosted infrastructure, and now building a desktop extension for their platform."></picture></a>
+  <a href="https://github.com/dsumeet14?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-flowchart-dark.svg"><img src="assets/project-flowchart-light.svg" width="50%" alt="Flowchart Drawer, built at DRDO: reads structured Excel data, stages it in SQLite and draws process flowcharts as PDFs."></picture></a><a href="https://github.com/dsumeet14?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-waste-dark.svg"><img src="assets/project-waste-light.svg" width="50%" alt="Waste Classifier: transfer learning on VGG16 to sort waste images into recyclable and organic."></picture></a>
+</p>
 
----
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/h-stack-dark.svg">
+    <img src="assets/h-stack-light.svg" width="100%" alt="03. What I build with">
+  </picture>
+</p>
 
-## 🚗 What I'm Building — Parkomate Solutions
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+    <img src="assets/stack-light.svg" width="100%" alt="Languages: Java, Python, C++, JavaScript, PHP, Dart. Client: Flutter, ML Kit, HTML, CSS. Services: Node.js, REST APIs, concurrent request handling. Data: MySQL, SQLite. Infra: Linux, Docker, VPS, Cloudflare Tunnel, self-hosted NAS. ML: PyTorch, VGG16, CNN classifiers.">
+  </picture>
+</p>
 
-Leading software development for a **multi-tenant valet management platform** — ideated the architecture, chose the tech stack, and built it end-to-end:
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/h-activity-dark.svg">
+    <img src="assets/h-activity-light.svg" width="100%" alt="04. On GitHub">
+  </picture>
+</p>
 
-- **System design from scratch** — designed the full architecture covering backend services, mobile app, database schema, and client-server communication
-- Architected for **1,000+ vehicle check-ins/check-outs per site per day** with concurrent client requests
-- **Site-level data isolation** — each location operates as an independent tenant with transactional guarantees
-- Built **REST APIs** managing the full vehicle lifecycle: authentication → check-in → status sync → check-out
-- Real-time state propagation across valet staff, admins, and customer-facing clients
-- Developed the **Flutter mobile app** with on-device ML Kit for offline number plate recognition (zero network dependency for ANPR)
-- **Deployed and maintaining** the full stack on Linux VPS — MySQL, Node.js, subdomain routing, process management
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+    <img src="assets/activity-light.svg" width="100%" alt="GitHub contributions, active days and streaks over the last 12 months. Refreshed daily.">
+  </picture>
+</p>
 
----
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/output/github-snake-dark.svg">
+    <img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/output/github-snake.svg" width="100%" alt="A snake eating my GitHub contribution graph">
+  </picture>
+</p>
 
-## 🏗 Core Stack
+**Have a product that needs to go from idea to production?** Email me at [Sumeetdube7@gmail.com](mailto:Sumeetdube7@gmail.com) or message me on [LinkedIn](https://www.linkedin.com/in/sumeetdube).
 
-| Domain | Technologies |
-|---|---|
-| **Languages** | Java · Python · C++ · Node.js · PHP |
-| **Backend** | REST APIs · Concurrent Request Handling · MySQL · SQLite |
-| **Frontend & Web** | HTML · CSS · JavaScript |
-| **Mobile** | Flutter · ML Kit (on-device inference) |
-| **Infrastructure** | Linux · Docker · VPS · Cloudflare Tunnel · Self-hosted NAS |
-| **AI/ML** | PyTorch · VGG16 · CNN-based classifiers |
-
----
-
-## 🧪 Notable Projects
-
-**🤖 [AI Interview Simulator](https://sumeetdube.in)** — Full-stack interview chatbot with backend session management, prompt orchestration, response streaming, and a polished frontend. Self-hosted on a personal NAS with Docker + Cloudflare Tunnel. Try it live on my portfolio.
-
-**🌐 Freelance — Ayurom LLP** — Delivered a complete website end-to-end per client specs. Self-hosted on a NAS using Docker, managed domain migration, DNS, HTTPS, and Cloudflare Tunnel routing. Currently building a desktop app extension for their platform.
-
-**📊 Flowchart Drawer** — Python automation tool (built at DRDO) that reads structured Excel data, processes it through SQLite, and generates flowchart PDFs for process visualization.
-
-**♻️ Waste Classification (VGG16)** — Deep learning image classifier distinguishing recyclable vs organic waste using transfer learning on CNNs.
-
----
-
-## 📈 GitHub Stats
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./profile/stats-light.svg" />
-  <img alt="GitHub Stats" src="./profile/stats-dark.svg" width="49%" />
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/top-langs-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./profile/top-langs-light.svg" />
-  <img alt="Top Languages" src="./profile/top-langs-dark.svg" width="41%" />
-</picture>
-
-<br/>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=dsumeet14&theme=tokyonight&hide_border=true&background=0f0f0f&ring=00ffc6&fire=00ffc6&currStreakLabel=00ffc6" />
-  <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com?user=dsumeet14&theme=default&hide_border=true" />
-  <img alt="GitHub Streak" src="https://streak-stats.demolab.com?user=dsumeet14&theme=tokyonight&hide_border=true&background=0f0f0f&ring=00ffc6&fire=00ffc6&currStreakLabel=00ffc6" />
-</picture>
-
-</div>
-
----
-
-## 📊 Activity Graph
-
-[![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=dsumeet14&theme=tokyo-night&hide_border=true&bg_color=0f0f0f&color=00ffc6&line=00ffc6&point=ffffff&area=true&area_color=00ffc6)](https://github.com/ashutosh00710/github-readme-activity-graph)
-
----
-
-## 🕹 Contribution Snake
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/output/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/output/github-snake.svg" />
-  <img alt="Snake animation" src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/output/github-snake.svg" />
-</picture>
-
----
-
-<div align="center">
-
-**[🌐 Explore my portfolio & AI interview bot →](https://sumeetdube.in)**
-
-</div>
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
+    <img src="assets/footer-light.svg" width="100%" alt="sumeetdube.in, Mumbai">
+  </picture>
+</p>

@@ -22,9 +22,10 @@ jobs:
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
+          # Mint palette to match assets/ (dark: #00ffc6, light: #007a5c)
           outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
+            dist/github-snake.svg?color_snake=#007a5c&color_dots=#ebf0ee,#bfe8da,#7dd3b8,#2fae8a,#007a5c
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=#00ffc6&color_dots=#161b22,#0a3b31,#0a6853,#07a581,#00ffc6
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

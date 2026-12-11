@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="147" height="44" viewBox="0 0 147 44" role="img" aria-label="LinkedIn">
+<title>LinkedIn</title>
+
+<style>
+@font-face{font-family:'sd-sans6';font-weight:600;src:url(data:font/woff2;base64,d09GMgABAAAAAARgABAAAAAACIgAAAQEAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbgUwcKgZgP1NUQVRaAGQRCAqDfIMNATYCJAMsCxgABCAFhFoHIAwHG+sGKC4HbCLTM6wiHIEjYvGCU6graxhnthwhLN9+Z1DRWhVZ3QNLLI/o/yUQOFSH8oEtoSW0DO5ZrX0E4+ZqLveSlEAy55E4ebgCG1nhqkhYHA+kTHV5eP7Ye+79q9Iomg64QBo3bMvC2Sxo4COpEK54E9f8Zo6KJdCwGmW0mzV2Ao0++h8gHXa67Ni3JuenrZ+/nN72q0CmlQayhRMa8zXGwuw6/CAfOKA4sDV9LUwwzA6QG8Ccuqn16aNYB5mUIEVEhD3v/rAIZAGAMRKQSEwE0jrxESMLnUEYXxrEDIzzgCRNQIujXQYGgYB4KTGTVoYYKEIMtEKyPJAyRCLiy7k0GQUWiurjAZBEIBCVGMnR1ifJ3dkfSVz+yzcJGC8QiYkJGRAPHHEcMY5AWretg7gpLGv6XG3bFLBjUADLetE0G7HPbMX1M+UfAI/0YSrvCwb3Ei6AAPrPJrQiicQcqCLBOMT6CK6iLOyarWKUQ/Pbc01UQwiVLUDAoqoIEEFtGQVwjEUdAAJgiA8pn0dZDSiaRIJWNk4lNQ1MMeaKfdzQYrdHAqGjS1oBQAZAHZAHe8E1kFUlGIVszoNNUJXNrjWtVlFRWKoaCQp+KBdkSzLj26Zp5chF7WI13N/8qLb9zQzWy1U34oeObVFt43Wt4OA+Rxh+c3BazaJcr6Ogi9nM110GzliwYP2akZGW0VdA827PiG0tH5m6DJgHOaMMM6+6m+dj7TaNqaPm867Gyk3Bw/LJpKA3mctayQ7eJ9tV1JmtKePt2HH1BtozFssuly2gmr4E3jds1vt2G/RHbrf+8EjvdbLqGVvo8UbnPX3sGh+0KGaTkYDfHjZtvbgcTS0qBcDwv/dv3mP5d/Evvr2edpmNYSvD//YGefCn5yR6fw30Z09OZYbMgWTKnQTF6KB3DOvXD0LpwANmAF7bWQDhx98LHzIT099i5/4D39LRHoB/cyVvdZZzg32BkAEQvmvCzhiiDiAGGV8407+Z6Wr9WiykwmxQzEj8vJxAjEjME4DpEMjoQIhZoGe4Lu8mR1Up4CUGWmn3qjV5f3Hn4l60gan+8FA0eROD1lGWdIzoKUc2NmqLJuOUrLJHoSbsycfWDcdVYB5W24mumooqbAkfFx/fkqCqkiU2jB6s60BLCUOXAnK5sMSrPKtOF0CXxVgVq0uFtuKXYW09chwcFbX6/AN5tAJWC2eZwzNWq+zr7YBu8yvJKRKhQCz0ELB6OFoMFR9tyukKK203vIbFWMJD43ZQCFkGVqTc1JPARZOh8UmlTin1FO4nbsN66OBSE308VCihh5lTRMkiVDFWujYEKrQ0pF/YLHKbRVtymmwwiGsK/FjvRQwSAAltg7U/jqQ1fwIAAA==) format('woff2')}
+.f-sans6{font-family:'sd-sans6',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.motion{display:none}}
+</style>
+<rect x="0.5" y="0.5" width="146.0" height="43.0" rx="10" fill="#ffffff" stroke="#c9d3cf" stroke-width="1"/>
+<g transform="translate(18 14.0)" fill="none" stroke="#0b1512" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" color="#0b1512"><rect x="1" y="1" width="14" height="14" rx="3"/><path d="M4.8 7v4.6M8 11.6V7m0 1.9c0-1.4 3.4-2.2 3.4.6v3.1"/><circle cx="4.8" cy="4.6" r=".6" fill="currentColor"/></g>
+<text x="44.0" y="27.3" class="f-sans6" font-size="15" fill="#0b1512">LinkedIn</text>
+<path d="M116.155 26.5l8-8m-5.5 0h5.5v5.5" fill="none" stroke="#0b1512" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+</svg>

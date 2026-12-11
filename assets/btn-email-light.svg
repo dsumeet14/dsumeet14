@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="126" height="44" viewBox="0 0 126 44" role="img" aria-label="Email">
+<title>Email</title>
+
+<style>
+@font-face{font-family:'sd-sans6';font-weight:600;src:url(data:font/woff2;base64,d09GMgABAAAAAAQUABAAAAAAB/wAAAO4AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbgRQcKgZgP1NUQVRaAFQRCAqDRIJrATYCJAMkCxQABCAFhFoHIAwHG3kGKC4G7LbiMJotNCQFT5wV/qT+pvEjVHL4f9vbzn0zv25rdmnN1Sa70FViCQ4s8c0SjyaeIBQetyDpdv7K63vdnS8oM19EkulgwF5AZ+LII8zz1l5lHnqu9md3vW6OeokXyI2FtxdwgIFHRZBd4ulOA/yfw67Cf/+fe6d/VroAt/DWzMa85wE19vE2PWwCJxhYNibY0k8db2P2Ab2TeuLTujpmPf6pnJqa8ex4hj8UgSIAEImICIhAblABPGnpGgL/k8Cs4M8DQhBAR+q0gicQEC+TkpQYSJlRHJjWhOMQer8SPvMT4T//EP7yl+CJcWJiIuIAGDFLFAsflmmMFC0HAF8c4DFwg12bDdieRWtIjzweKrFh8h+ASzBgKe+kO9wvZgAQQDV+BF2ESMqBJgIm4bOBqcgXzrcqQ35ozwQzCoPF6uIhYNFkAIigZjEGgGMs2gAQAEM+SY7hrAOKUsbraibQWDIjwfxaf66D7WonxDUWZQ0AGYA6oAwuADcAFEERgPEsC+KAKl/Y6XNcXGtxPlHFH/q5FbW34HOVOO2XL932IW9dXfDefC/S++XbZ8tzcHkwam7zC7Tq5egoDD3PwcrTPlteouGTz3xIwZqoACP3uX4JVo+zz/v8DfJh9RX3aJcchaP0Klc/alJuKTdr6VF6JFM5r8Cqxt5k7lPmLT6vbmaRR8uCUaqZZqY+RAom3qt7oqu+hfZP+e2L6NsUeuNqYty+tJLW4gy/rpKJMmisl9cwfi1/dBy+5ELWv27Pu5OVeiovy5dtFxrqe8bHWrRX/YbOZKWdissKYxtoQ2PfxESnCJXTLZu2AB7iQCwNqgBWAC/4vQDCa8qxj7MBVX9P4j6AN+8/ywG8N5TeglF+K+34PcQMgPD7cGeEyimAeGtW3ENNMf/y5GUGx4q0ZSqP6cxlACxDIDOFk7KkxHBb2SMQqjLgGQwc0u+aw5T1Jl046eGILPoyGcNeNht8j4rkcQxHiWKcOaoCYzGaUK/RgnqDdoJ2D9DIxm4RJ41CxSQqoFegQKIhKipROysXxmkeC8pK5wcJmk3UZ2YboyyhXjoZlY2Tosz8dYydSwUdHYXWPjuPiCexsdBNi0betGIeVwWeZQAlMBA0mBtBmWIlqYSDEnMzgdMIWg6acqtE+Xj6G5UiyrBBz2Yuk/R45XgFykyvkneR9tdpx7jwyXkzfnkoVGuvFl1GTTQ0VKPotvkgykLTMLFm0EO5hcCsHXt0aiQDbNGXrAgAwo503v6E/hu3DQAA) format('woff2')}
+.f-sans6{font-family:'sd-sans6',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.motion{display:none}}
+</style>
+<rect x="0.5" y="0.5" width="125.0" height="43.0" rx="10" fill="#ffffff" stroke="#c9d3cf" stroke-width="1"/>
+<g transform="translate(18 14.0)" fill="none" stroke="#0b1512" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" color="#0b1512"><rect x="1" y="2.5" width="14" height="11" rx="2"/><path d="m1.6 3.6 6.4 5 6.4-5"/></g>
+<text x="44.0" y="27.3" class="f-sans6" font-size="15" fill="#0b1512">Email</text>
+<path d="M94.735 26.5l8-8m-5.5 0h5.5v5.5" fill="none" stroke="#0b1512" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+</svg>
