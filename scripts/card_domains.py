@@ -25,7 +25,7 @@ DOMAINS = [
       ("Offline plate scanning", "PARKOMATE"), ("Firebase push alerts", "PARKOMATE")]),
     ("net", "AI / ML", "LightGBM · CNNs · ML Kit · LLMs",
      [("EEG eye state, ~95% acc.", "PAPER"), ("PhotoSense, selfie search", "PERSONAL"),
-      ("Waste classifier (VGG16)", "COLLEGE"), ("AI interview bot", "PERSONAL")]),
+      ("Waste classifier (VGG16)", "COLLEGE"), ("Multi-agent job search", "PERSONAL")]),
     ("nas", "DevOps & cloud", "Docker · Linux · RDS · DigitalOcean",
      [("Production VPS + RDS", "PARKOMATE"), ("Failover setup, in design", "PARKOMATE"),
       ("Self-hosted NAS services", "PERSONAL"), ("Domain, DNS, HTTPS", "FREELANCE")]),

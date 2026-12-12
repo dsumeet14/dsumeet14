@@ -46,6 +46,18 @@ BUTTONS = [
 ]
 
 
+# Full-width card above the 2-up grid: a project with a pipeline worth drawing.
+FEATURED = dict(
+    slug="jobhunt",
+    kicker="OPEN SOURCE · CLAUDE SKILL",
+    title="Job Hunt Agent",
+    desc="A Claude skill that turns a CV into a verified, ranked list of 100+ jobs. Six search "
+         "agents work in parallel across job boards and career pages, and every posting is "
+         "checked before it lands in an Excel workbook.",
+    tags=["Python", "Claude skill", "Multi-agent", "Excel"],
+    # the fan-out stage of the pipeline, one row per search agent
+    agents=["Greenhouse", "Lever · Ashby", "Remote boards", "LinkedIn", "Indeed · YC · HN", "Career sites"],
+)
 PROJECTS = [
     dict(
         slug="interview",
@@ -268,6 +280,88 @@ def project(theme: str, p: dict, side: str) -> Svg:
     return s
 
 
+def featured(theme: str, p: dict) -> Svg:
+    """Full-width project card: copy on the left, an animated pipeline on the right
+    (CV -> brief -> parallel search agents -> verify -> workbook)."""
+    ch = 248
+    s = Svg(W, ch + 8, f"{p['title']}: {p['desc']}", theme)
+    t = s.t
+    s.rect(0.5, 0.5, W - 1, ch - 1, rx=12, fill=t["panel"], stroke=t["line"])
+    dot_grid(s, "fg", fade_cx=0.78, fade_cy=0.5, fade_r=0.5)
+    s.text(24, 40, p["kicker"], font="mono5", size=11.5, fill=t["accent_text"], tracking=0.12)
+    s.add(f'<path d="M{W - 34} 44l9-9m-6.5 0h6.5v6.5" fill="none" stroke="{t["text3"]}" stroke-width="1.5" '
+          f'stroke-linecap="round" stroke-linejoin="round"/>')
+    s.text(23, 74, p["title"], font="sans6", size=21, tracking=-0.01)
+    text_w = 372
+    lines = wrap(p["desc"], "sans", 14.5, text_w)
+    assert len(lines) <= 4, lines
+    for i, line in enumerate(lines):
+        s.text(24, 102 + i * 22, line, font="sans", size=14.5, fill=t["text2"])
+    x = 24
+    for tag in p["tags"]:
+        x += chip(s, x, 198, tag, size=11, h=26) + 6
+    assert x <= 24 + text_w + 6, "featured tags overflow"
+
+    # ---- pipeline diagram
+    cy, row = 128, 27
+    n = len(p["agents"])
+    ys = [cy + (i - (n - 1) / 2) * row for i in range(n)]
+    nh = 20
+
+    def node(x, y, w, label, accent=False):
+        s.rect(x, y - nh / 2, w, nh, rx=5, fill=t["sunken"],
+               stroke=t["accent"] if accent else t["line2"])
+        s.text(x + w / 2, y + 3.4, label, font="mono", size=9.5,
+               fill=t["accent_text"] if accent else t["text2"], anchor="middle")
+
+    cv_x, cv_w = 424, 34
+    br_x, br_w = 476, 52
+    ag_x, ag_w = 566, 116
+    vf_x, vf_w = 716, 58
+    xl_x, xl_w = 792, 44
+    for label in p["agents"]:
+        assert measure(label, "mono", 9.5) + 14 <= ag_w, label
+    s.text(ag_x + ag_w / 2, ys[0] - 22, f"{n} AGENTS IN PARALLEL", font="mono", size=9.5,
+           fill=t["text3"], anchor="middle", tracking=0.1)
+
+    edge = f'fill="none" stroke="{t["line2"]}" stroke-width="1.2"'
+    paths_in, paths_out = [], []
+    s.add(f'<path d="M{cv_x + cv_w} {cy}H{br_x}" {edge}/>')
+    for y in ys:
+        a = f"M{br_x + br_w} {cy}C{br_x + br_w + 22} {cy} {ag_x - 22} {y} {ag_x} {y}"
+        b = f"M{ag_x + ag_w} {y}C{ag_x + ag_w + 20} {y} {vf_x - 20} {cy} {vf_x} {cy}"
+        paths_in.append(a)
+        paths_out.append(b)
+        s.add(f'<path d="{a}" {edge}/><path d="{b}" {edge}/>')
+    s.add(f'<path d="M{vf_x + vf_w} {cy}H{xl_x}" {edge}/>')
+
+    node(cv_x, cy, cv_w, "CV")
+    node(br_x, cy, br_w, "BRIEF")
+    for y, label in zip(ys, p["agents"]):
+        node(ag_x, y, ag_w, label)
+    node(vf_x, cy, vf_w, "VERIFY")
+    node(xl_x, cy, xl_w, "XLSX", accent=True)
+
+    # one 6s cycle: the brief fans out, each agent reports back at its own pace,
+    # then the checked results land in the workbook
+    acc, dur = t["accent"], 6
+
+    def dot(path, start, length):
+        k0, k1 = start / dur, (start + length) / dur
+        s.add(f'<circle class="motion" r="2.2" fill="{acc}" opacity="0"><animateMotion dur="{dur}s" '
+              f'repeatCount="indefinite" path="{path}" keyPoints="0;0;1;1" keyTimes="0;{k0:.3f};{k1:.3f};1" '
+              f'calcMode="linear"/><animate attributeName="opacity" values="0;0;1;1;0;0" '
+              f'keyTimes="0;{k0:.3f};{k0 + .005:.3f};{k1 - .005:.3f};{k1:.3f};1" dur="{dur}s" '
+              f'repeatCount="indefinite"/></circle>')
+
+    dot(f"M{cv_x + cv_w} {cy}H{br_x}", 0.0, 0.4)
+    for i, (a, b) in enumerate(zip(paths_in, paths_out)):
+        dot(a, 0.5, 0.6)
+        dot(b, 1.6 + (i * 7 % n) * 0.35, 0.6)
+    dot(f"M{vf_x + vf_w} {cy}H{xl_x}", 4.2, 0.4)
+    return s
+
+
 def stack(theme: str) -> Svg:
     row_h, gap, top = 46, 8, 24
     h = top * 2 + len(STACK) * row_h + (len(STACK) - 1) * gap
@@ -321,6 +415,7 @@ def main() -> None:
         written.append(about(theme).save("about"))
         written.append(parkomate(theme).save("parkomate"))
         written.append(domains(theme).save("domains"))
+        written.append(featured(theme, FEATURED).save(f"project-{FEATURED['slug']}"))
         for i, p in enumerate(PROJECTS):
             written.append(project(theme, p, "lr"[i % 2]).save(f"project-{p['slug']}"))
         written.append(stack(theme).save("stack"))
