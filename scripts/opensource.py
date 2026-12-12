@@ -189,7 +189,9 @@ def row(theme: str, repo: str, desc: str, prs: list[dict]) -> Svg:
     return s
 
 
-def readme(login: str, grouped: dict[str, list[dict]]) -> str:
+def readme(login: str, grouped: dict[str, list[dict]], base: str = "assets") -> str:
+    """README snippet. `base` should be a full URL: GitHub does not resolve relative
+    paths in <source srcset>, so a relative base breaks the dark version."""
     lines = ["<p>"]
     for repo, desc in REPOS:
         prs = grouped[repo]
@@ -201,7 +203,8 @@ def readme(login: str, grouped: dict[str, list[dict]]) -> str:
         href = f"https://github.com/{repo}/pulls?q=is%3Apr+author%3A{login}"
         lines.append(
             f'  <a href="{href}"><picture><source media="(prefers-color-scheme: dark)" '
-            f'srcset="assets/{sl}-dark.svg"><img src="assets/{sl}-light.svg" width="100%" '
+            f'srcset="{base}/{sl}-dark.svg"><source media="(prefers-color-scheme: light)" '
+            f'srcset="{base}/{sl}-light.svg"><img src="{base}/{sl}-light.svg" width="100%" '
             f'alt="{alt}"></picture></a>')
     lines.append("</p>")
     return "\n".join(lines)
@@ -212,6 +215,8 @@ def main() -> int:
     ap.add_argument("login")
     ap.add_argument("--from-json", help="raw search/issues response saved to a file")
     ap.add_argument("--readme", action="store_true", help="print the README snippet")
+    ap.add_argument("--base", default="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets",
+                    help="URL the README snippet loads the cards from")
     args = ap.parse_args()
     try:
         if args.from_json:
@@ -228,7 +233,7 @@ def main() -> int:
         return 1
 
     if args.readme:
-        print(readme(args.login, grouped))
+        print(readme(args.login, grouped, args.base))
         return 0
     for repo, desc in REPOS:
         prs = grouped[repo]
