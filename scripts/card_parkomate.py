@@ -8,8 +8,8 @@ from design import Svg, dot_grid, measure, wrap
 # CONTENT
 # --------------------------------------------------------------------------
 
-EYEBROW = "PARKOMATE SOLUTIONS"
-TITLE = "Leading software development"
+EYEBROW = "PARKOMATE SOLUTIONS · SINCE JUN 2025"
+TITLE = "Founding engineer, now Tech Lead"
 TEAM_SIZE = 6
 TEAM_LABEL = f"team of {TEAM_SIZE} developers"
 
@@ -22,8 +22,9 @@ DUTIES = [
 VALET = dict(
     name="Valet",
     tag="STARTED IT",
-    desc="Designed the software architecture and built the first versions.",
-    facts=["1,000+ check-ins / site / day", "On-device ANPR", "Multi-tenant"],
+    desc="A multi-module valet system for operators, drivers and managers. "
+         "I designed the architecture and built the first versions.",
+    facts=["Operator · driver · manager", "ANPR + payments", "Multi-site"],
     # (layer, v1, now); a changed layer is highlighted
     evolution=[("APP", "Flutter", "Flutter"), ("API", "Node.js", "NestJS · TS"),
                ("DB", "MySQL", "MySQL")],
@@ -31,11 +32,11 @@ VALET = dict(
 
 PRODUCTS = [
     dict(name="PMS", tag="CREATED",
-         desc="Built the app, the web dashboard and the API behind them.",
+         desc="Multi-tenant parking platform, handling 1,000+ vehicles a day.",
          stack=[("APP", ["Flutter"]), ("WEB", ["React"]), ("API", ["Node \u00b7 TS"]), ("DB", ["MySQL"])]),
     dict(name="Sahay", tag="CREATED",
-         desc="Built the mobile app, the web dashboard and the API.",
-         stack=[("APP", ["React Native"]), ("WEB", ["React"]), ("API", ["Node \u00b7 TS"]), ("DB", ["MySQL"])]),
+         desc="A QR code that reaches the owner through a masked WebRTC call.",
+         stack=[("APP", ["React Native", "WebRTC"]), ("WEB", ["React"]), ("API", ["Node \u00b7 TS"]), ("DB", ["MySQL"])]),
     dict(name="Parkomate website", tag="CREATED",
          desc="The company site, with a dedicated CMS and admin panel.",
          stack=[("WEB", ["Next.js", "React"]), ("ADMIN", ["CMS", "Admin panel"]), ("API", ["Node \u00b7 TS"]),
@@ -140,7 +141,7 @@ def _valet(s: Svg, x: float, y: float, w: float) -> float:
     assert len(lines) <= 2, lines
     for j, line in enumerate(lines):
         s.text(20, 66 + j * 20, line, font="sans", size=14, fill=t["text2"])
-    fx, fy = 20, h - 20 - 26
+    fx, fy = 20, 42 + 2 * 36 - 1  # centred on the evolution diagram's last row
     for fact in v["facts"]:
         fx += _pill(s, fx, fy, fact, font="sans5", size=12.5, h=26, pad=10, fill=t["sunken"],
                     stroke=t["line"], color=t["text"]) + 8
@@ -212,7 +213,6 @@ def _product(s: Svg, p: dict, x: float, y: float, w: float, delay: float) -> flo
 
 def parkomate(theme: str) -> Svg:
     s = Svg(W, 10, "", theme)  # height and title set below, once layout is known
-    t = s.t
     _header(s)
     y = _duties(s, 112) + 26
     inner = W - 2 * PAD
@@ -225,13 +225,14 @@ def parkomate(theme: str) -> Svg:
         ph = _product(s, p, PAD + i * (pw + gap), y, pw, 0.7 + i * 0.1)
     s.h = round(y + ph + PAD - 4)
     s.title = (
-        f"At Parkomate Solutions I lead software development and a team of {TEAM_SIZE} developers: "
-        "ideating new products, setting up the dev wing's structure and workflows, and building internal tools. "
-        "I started Valet, designed its architecture and built the first versions (Flutter, Node.js, MySQL; "
-        "now Flutter and NestJS on TypeScript with MySQL), which handles 1,000+ check-ins per site per day with "
-        "on-device number-plate recognition. I also created PMS (Flutter, React, Node TS, MySQL), "
-        "Sahay (React Native, React, Node TS, MySQL) and the Parkomate website with a dedicated CMS and admin "
-        "panel (Next.js, React, Node TS, MySQL)."
+        f"At Parkomate Solutions since June 2025: founding engineer, now Tech Lead of a team of {TEAM_SIZE} "
+        "developers. I ideate new products, set up the dev wing's structure and workflows, and build internal "
+        "tools. I started Valet, a multi-site valet system with operator, driver and manager apps, ANPR and "
+        "payments; I designed its architecture and built the first versions (Flutter, Node.js, MySQL; now "
+        "Flutter and NestJS on TypeScript with MySQL). I also created PMS, a multi-tenant parking platform "
+        "handling 1,000+ vehicles a day (Flutter, React, Node TS, MySQL); Sahay, a QR code that reaches the "
+        "owner through a masked WebRTC call (React Native, React, Node TS, MySQL); and the Parkomate website "
+        "with a dedicated CMS and admin panel (Next.js, React, Node TS, MySQL)."
     )
     # background goes first, so prepend it now that the height is known
     body, s.body = s.body, []

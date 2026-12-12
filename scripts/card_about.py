@@ -17,24 +17,25 @@ from design import Svg, measure
 FILENAME = "sumeet.ts"
 PATH = "~/dsumeet14"
 CODE = [
-    "// Sumeet Dube, software developer in Mumbai",
+    "// Sumeet Dube, software engineer in Mumbai",
     "export const sumeet = {",
-    '  role: "Leads software development @ Parkomate Solutions",',
+    '  role: "Tech Lead @ Parkomate Solutions", // first software hire',
     "  team: 6, // developers I lead",
-    '  builds: ["backend", "mobile", "web", "infra"],',
+    '  shipped: ["PMS", "Valet", "Sahay", "Parkomate website + CMS"],',
     '  stack: ["TypeScript", "NestJS", "Flutter", "React", "MySQL"],',
-    '  shipped: ["Valet", "PMS", "Sahay", "Parkomate website + CMS"],',
+    '  previously: ["Welco Systems", "VibeByte Media", "DRDL, DRDO"],',
+    '  education: "B.Tech CS (AI & ML), CGPA 9.26",',
+    "  papers: 2, // published ML research",
     '  openSource: ["medusa", "home-assistant", "canvas-kit", "wayfinder", "librephotos"],',
-    '  selfHosts: "my side projects, on a NAS",',
     '  openTo: ["paid open source", "contract work"],',
     "} satisfies Developer;",
 ]
-ALT = ("About Sumeet Dube: software developer in Mumbai who leads software development at "
-       "Parkomate Solutions and a team of 6 developers, builds backend, mobile, web and infra "
-       "with TypeScript, NestJS, Flutter, React and MySQL, shipped Valet, PMS, Sahay and the "
-       "Parkomate website and CMS, contributes to medusa, home-assistant, canvas-kit, wayfinder "
-       "and librephotos, self-hosts side projects on a NAS, and is open to paid open source "
-       "and contract work.")
+ALT = ("About Sumeet Dube: software engineer in Mumbai and Tech Lead at Parkomate Solutions "
+       "(first software hire), leading a team of 6 developers. Shipped PMS, Valet, Sahay and "
+       "the Parkomate website and CMS with TypeScript, NestJS, Flutter, React and MySQL. Previously "
+       "interned at Welco Systems, VibeByte Media and DRDL, DRDO. B.Tech in Computer Science "
+       "(AI & ML), CGPA 9.26, with 2 published ML papers. Contributes to medusa, home-assistant, "
+       "canvas-kit, wayfinder and librephotos. Open to paid open source and contract work.")
 
 # --------------------------------------------------------------------------
 # Layout
@@ -173,6 +174,22 @@ def about(theme: str) -> Svg:
     s.text(GUTTER_X, last_y, str(n_lines), font="mono", size=12, fill=t["text"], anchor="end")
     s.add("</g>")
 
+    # ---- minimap: the same lines in miniature, revealed with the typing
+    mm_x, mm_w, mm_y = W - 70, 50, TOP - 14
+    scale = mm_w / max(measure(line, "mono", SIZE) for line in CODE)
+    s.rect(mm_x - 6, mm_y - 6, mm_w + 12, len(CODE) * 5 + 10, rx=4, fill=t["text3"],
+           extra=' fill-opacity=".07"')
+    for i, (line, (st, du)) in enumerate(zip(CODE, timings)):
+        x = mm_x
+        s.add(f'<g class="{s.rise(st + du, 0.15, 0)}">')
+        for txt, colour in tokenize(line, t):
+            w = measure(txt, "mono", SIZE) * scale
+            if txt.strip():
+                s.rect(x, mm_y + i * 5, max(w - 0.6, 0.6), 2.2, rx=1, fill=colour,
+                       extra=' fill-opacity=".55"')
+            x += w
+        s.add("</g>")
+
     s.add(f'<g class="caret" transform="translate({CODE_X} {last_y})">'
           f'<rect class="blink" x="0" y="-15" width="2" height="19" fill="{t["accent"]}"/></g>')
 
@@ -187,7 +204,7 @@ def about(theme: str) -> Svg:
     s.text(36, sy, "main", font="mono", size=11, fill=t["text3"])
     s.text(36 + measure("main", "mono", 11) + 18, sy, "TypeScript", font="mono", size=11,
            fill=t["text3"])
-    s.text(W - 20, sy, f"Ln {n_lines}, Col 1   UTF-8   LF", font="mono", size=11,
+    s.text(W - 20, sy, f"Ln {n_lines}, Col 1 \u00b7 UTF-8 \u00b7 LF", font="mono", size=11,
            fill=t["text3"], anchor="end")
     return s
 

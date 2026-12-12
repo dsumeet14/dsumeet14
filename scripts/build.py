@@ -19,7 +19,7 @@ from design import Svg, THEMES, chip, crop_marks, dot_grid, live_dot, measure, w
 # --------------------------------------------------------------------------
 
 NAME = "Sumeet Dube"
-EYEBROW = "SOFTWARE DEVELOPER · MUMBAI, INDIA"
+EYEBROW = "SOFTWARE ENGINEER · TECH LEAD · MUMBAI"
 STATUS = "Open to paid open source & contract work"
 TAGLINE = "I own products end to end, from the first sketch to the server they run on."
 PIPELINE = [
@@ -32,10 +32,10 @@ PIPELINE = [
 SECTIONS = {  # README order
     "about": ("01", "ABOUT", "About me"),
     "now": ("02", "NOW", "At Parkomate"),
-    "focus": ("03", "FOCUS", "What I work on"),
+    "focus": ("03", "DOMAINS", "Experience by domain"),
     "stack": ("04", "STACK", "What I build with"),
     "oss": ("05", "UPSTREAM", "Open source"),
-    "work": ("06", "PROJECTS", "Side projects and client work"),
+    "work": ("06", "PROJECTS", "Projects, client work and research"),
     "activity": ("07", "ACTIVITY", "On GitHub"),
 }
 
@@ -50,30 +50,30 @@ PROJECTS = [
     dict(
         slug="interview",
         kicker="LIVE · SELF-HOSTED",
-        title="AI Interview Simulator",
-        desc="An interview chatbot with session management, prompt orchestration and "
-             "streamed responses. Runs on my own NAS behind Cloudflare Tunnel.",
-        tags=["Docker", "Cloudflare Tunnel", "Streaming"],
+        title="Portfolio + AI interview bot",
+        desc="My React portfolio, with an interactive Three.js game and an AI interview bot "
+             "that handles sessions, prompt orchestration and streamed replies. Runs on my NAS.",
+        tags=["React", "Three.js", "Docker"],
     ),
     dict(
         slug="ayurom",
-        kicker="CLIENT WORK",
-        title="Ayurom LLP",
-        desc="Built and shipped their website, moved the domain, DNS and HTTPS onto "
-             "self-hosted infrastructure, and now building a desktop extension for their platform.",
-        tags=["Docker", "DNS", "Cloudflare Tunnel"],
+        kicker="FREELANCE",
+        title="ayurom.com",
+        desc="Next.js site for an Ayurvedic clinic, self-hosted on my NAS with managed DNS, "
+             "HTTPS and Umami analytics. A companion desktop app is in progress.",
+        tags=["Next.js", "Cloudflare Tunnel", "Umami"],
     ),
     dict(
-        slug="flowchart",
-        kicker="BUILT AT DRDO",
-        title="Flowchart Drawer",
-        desc="Reads structured Excel data, stages it in SQLite and draws process "
-             "flowcharts as PDFs.",
-        tags=["Python", "SQLite", "PDF"],
+        slug="eeg",
+        kicker="RESEARCH · ICCIIOT 2023",
+        title="EEG eye-state detection",
+        desc="Benchmarked Random Forest, XGBoost, CatBoost and LightGBM on 14,980 EEG "
+             "samples. LightGBM reached about 95% accuracy.",
+        tags=["LightGBM", "XGBoost", "CatBoost"],
     ),
     dict(
         slug="waste",
-        kicker="DEEP LEARNING",
+        kicker="COLLEGE · DEEP LEARNING",
         title="Waste Classifier",
         desc="Transfer learning on VGG16 to sort waste images into recyclable "
              "and organic.",
@@ -83,11 +83,11 @@ PROJECTS = [
 
 STACK = [
     ("LANGUAGES", ["TypeScript", "JavaScript", "Dart", "Python", "Java", "PHP", "C++"]),
-    ("BACKEND", ["Node.js", "NestJS", "REST APIs", "MySQL", "SQLite"]),
-    ("WEB", ["React", "Next.js", "HTML", "CSS"]),
-    ("MOBILE", ["Flutter", "React Native", "ML Kit"]),
-    ("INFRA", ["Linux", "Docker", "VPS", "Cloudflare Tunnel", "Self-hosted NAS"]),
-    ("ML", ["PyTorch", "VGG16", "CNN classifiers"]),
+    ("BACKEND", ["Node.js", "NestJS", "Express", "WebSockets", "JWT", "MySQL", "SQLite"]),
+    ("WEB", ["React", "Next.js", "Three.js", "HTML", "CSS"]),
+    ("MOBILE", ["Flutter", "React Native", "Firebase", "WebRTC", "ML Kit"]),
+    ("INFRA", ["Linux", "Docker", "AWS RDS", "DigitalOcean", "Cloudflare Tunnel", "Sentry"]),
+    ("ML", ["PyTorch", "LightGBM", "XGBoost", "CatBoost", "VGG16", "CNNs"]),
 ]
 
 FOOTER = ("sumeetdube.in", "19.07° N, 72.88° E · MUMBAI")

@@ -126,7 +126,7 @@ def _subset_b64(key: str, chars: set[str]) -> str:
     opts.layout_features = ["kern", "liga", "calt", "tnum", "case"]
     opts.name_IDs = [0, 1, 2, 3, 4, 5, 6, 13, 14]
     opts.notdef_outline = True
-    font = TTFont(FONT_DIR / FONTS[key])
+    font = TTFont(FONT_DIR / FONTS[key], recalcTimestamp=False)
     sub = subset.Subsetter(opts)
     sub.populate(text="".join(sorted(chars)) + " ")
     sub.subset(font)

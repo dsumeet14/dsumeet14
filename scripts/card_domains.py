@@ -1,4 +1,4 @@
-"""'What I work on': a 3x2 grid of domains, each with its tools and projects.
+"""'Experience by domain': a 3x2 grid of domains, each with its tools and proof projects.
 
     python scripts/card_domains.py   # writes assets/domains-{dark,light}.svg
 """
@@ -11,23 +11,32 @@ from design import THEMES, Svg, measure
 # CONTENT
 # --------------------------------------------------------------------------
 
+# (icon, domain, tools, [(proof project, where it was done)])
+# Proof comes from current and past work, so each project carries its source.
 DOMAINS = [
-    ("arch", "Architecture", "system design · multi-tenancy",
-     ["Valet, from the first design", "Parkomate dev wing structure", "Internal tools, new products"]),
-    ("server", "Backend & APIs", "NestJS · Node.js · TS · MySQL",
-     ["Valet, PMS and Sahay APIs", "Website CMS and admin APIs", "AI interview session backend"]),
-    ("phone", "Mobile", "Flutter · React Native · ML Kit",
-     ["Valet app, on-device ANPR", "PMS app", "Sahay app"]),
-    ("browser", "Web", "Next.js · React · TypeScript",
-     ["Parkomate site, CMS, admin", "PMS and Sahay dashboards", "Ayurom LLP website"]),
-    ("nas", "Infra & self-hosting", "Linux · Docker · Cloudflare Tunnel",
-     ["Parkomate production VPS", "AI interview app on my NAS", "Ayurom domain, DNS, HTTPS"]),
-    ("net", "ML & automation", "PyTorch · Python · VGG16",
-     ["On-device plate recognition", "Waste classifier (VGG16)", "Flowchart Drawer at DRDO"]),
+    ("browser", "Full-stack web", "Next.js · React · TypeScript",
+     [("Parkomate site + CMS", "PARKOMATE"), ("Dashboards, live charts", "PARKOMATE"),
+      ("ayurom.com", "FREELANCE"), ("Portfolio + Three.js game", "PERSONAL")]),
+    ("server", "Backend & data", "Node.js · NestJS · Express · MySQL",
+     [("Multi-tenant PMS API", "PARKOMATE"), ("RFID event ingestion", "WELCO"),
+      ("Greenfield app backend", "VIBEBYTE"), ("Excel → SQLite pipeline", "DRDO")]),
+    ("phone", "Mobile apps", "Flutter · React Native · Firebase",
+     [("PMS and Valet apps", "PARKOMATE"), ("Sahay WebRTC calling", "PARKOMATE"),
+      ("Offline plate scanning", "PARKOMATE"), ("Firebase push alerts", "PARKOMATE")]),
+    ("net", "AI / ML", "LightGBM · CNNs · ML Kit · LLMs",
+     [("EEG eye state, ~95% acc.", "PAPER"), ("PhotoSense, selfie search", "PERSONAL"),
+      ("Waste classifier (VGG16)", "COLLEGE"), ("AI interview bot", "PERSONAL")]),
+    ("nas", "DevOps & cloud", "Docker · Linux · RDS · DigitalOcean",
+     [("Production VPS + RDS", "PARKOMATE"), ("Failover setup, in design", "PARKOMATE"),
+      ("Self-hosted NAS services", "PERSONAL"), ("Domain, DNS, HTTPS", "FREELANCE")]),
+    ("pulse", "Reliability & testing", "Sentry · logging · load tests",
+     [("150 req/s, zero errors", "PARKOMATE"), ("Unit + integration tests", "PARKOMATE"),
+      ("Sentry crash reporting", "PARKOMATE"), ("Duplicate-event handling", "WELCO")]),
 ]
 
-ALT = ("What I work on: architecture, backend and APIs, mobile, web, infra and self-hosting, "
-       "and ML, each with the tools I use and the Parkomate and side projects built with them.")
+ALT = ("Experience by domain, with the projects that prove it. "
+       + " ".join(f"{name}: " + ", ".join(f"{p} ({src.title()})" for p, src in items) + "."
+                  for _, name, _, items in DOMAINS))
 
 # --------------------------------------------------------------------------
 # Layout
@@ -36,7 +45,7 @@ ALT = ("What I work on: architecture, backend and APIs, mobile, web, infra and s
 W = 860
 COLS, GAP = 3, 13
 CW = (W - GAP * (COLS - 1)) / COLS   # 278
-CH = 212
+CH = 236
 PAD = 20
 
 
@@ -46,14 +55,11 @@ def _icon(s: Svg, kind: str) -> None:
     fg, a = t["text2"], t["accent"]
     stroke = (f'fill="none" stroke="{fg}" stroke-width="1.5" stroke-linecap="round" '
               f'stroke-linejoin="round"')
-    if kind == "arch":
-        s.add(f'<g {stroke}><rect x="7" y="1" width="6" height="5" rx="1.2"/>'
-              f'<rect x="1" y="14" width="6" height="5" rx="1.2"/><rect x="13" y="14" width="6" height="5" rx="1.2"/>'
-              f'<path d="M10 6v4H4v4M10 10h6v4"/></g>')
-        s.add(f'<circle class="motion" r="1.4" fill="{a}"><animateMotion dur="3.2s" '
-              f'repeatCount="indefinite" path="M10 6V10H16V14" keyPoints="0;1;1" keyTimes="0;.55;1" '
-              f'calcMode="linear"/><animate attributeName="opacity" values="1;1;0;0" '
-              f'keyTimes="0;.55;.6;1" dur="3.2s" repeatCount="indefinite"/></circle>')
+    if kind == "pulse":
+        s.add(f'<g {stroke}><rect x="1" y="2" width="18" height="16" rx="2.5"/></g>')
+        s.add(f'<path d="M3.5 10.5h3l1.6-3.6 2.6 7.2 1.8-3.6h4" fill="none" stroke="{a}" '
+              f'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" '
+              f'pathLength="40" class="trace"/>')
     elif kind == "server":
         s.add(f'<g {stroke}><rect x="2" y="2" width="16" height="7" rx="2"/>'
               f'<rect x="2" y="11" width="16" height="7" rx="2"/><path d="M9 5.5h6M9 14.5h6"/></g>')
@@ -95,6 +101,8 @@ def domains(theme: str) -> Svg:
     t = s.t
     s.css.append(
         "@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}.blink{animation:blink 2.6s ease-in-out infinite}"
+        "@keyframes trace{0%{stroke-dashoffset:40}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-40}}"
+        ".trace{stroke-dasharray:40;animation:trace 3s ease-in-out infinite}"
         "@keyframes caret{0%,49%{opacity:1}50%,100%{opacity:0}}.caret{animation:caret 1.1s step-end infinite}"
         "@keyframes dping{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(2.6);opacity:0}}"
         ".dping{transform-box:fill-box;transform-origin:center;animation:dping 2.8s cubic-bezier(0,0,.2,1) infinite}"
@@ -119,11 +127,15 @@ def domains(theme: str) -> Svg:
         s.text(PAD, 106, tools, font="mono", size=11, fill=t["text3"])
         s.add(f'<line x1="{PAD}" y1="121.5" x2="{CW - PAD}" y2="121.5" stroke="{t["line"]}"/>')
         # projects
-        for j, item in enumerate(items):
+        # proof: project on the left, where it was done on the right
+        for j, (item, src) in enumerate(items):
             iy = 147 + j * 23
-            assert measure(item, "sans", 13.5) <= inner - 14, item
+            src_w = measure(src, "mono", 9.5, 0.08)
+            assert measure(item, "sans", 13) <= inner - 14 - src_w - 10, item
             s.rect(PAD, iy - 6.5, 4, 4, rx=1, fill=t["accent"])
-            s.text(PAD + 14, iy, item, font="sans", size=13.5, fill=t["text2"])
+            s.text(PAD + 14, iy, item, font="sans", size=13, fill=t["text2"])
+            s.text(CW - PAD, iy - 0.5, src, font="mono", size=9.5, fill=t["text3"],
+                   anchor="end", tracking=0.08)
         s.add("</g></g>")
     return s
 
