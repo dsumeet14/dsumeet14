@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from card_about import about
 from card_domains import domains
+from card_experience import experience
 from card_parkomate import parkomate
 from design import Svg, THEMES, chip, crop_marks, dot_grid, live_dot, measure, wrap
 
@@ -31,7 +32,7 @@ PIPELINE = [
 
 SECTIONS = {  # README order
     "about": ("01", "ABOUT", "About me"),
-    "now": ("02", "NOW", "At Parkomate"),
+    "now": ("02", "EXPERIENCE", "Where I've worked"),
     "focus": ("03", "DOMAINS", "Experience by domain"),
     "stack": ("04", "STACK", "What I build with"),
     "oss": ("05", "UPSTREAM", "Open source"),
@@ -414,6 +415,7 @@ def main() -> None:
             written.append(section(theme, key).save(f"h-{key}"))
         written.append(about(theme).save("about"))
         written.append(parkomate(theme).save("parkomate"))
+        written.append(experience(theme).save("experience"))
         written.append(domains(theme).save("domains"))
         written.append(featured(theme, FEATURED).save(f"project-{FEATURED['slug']}"))
         for i, p in enumerate(PROJECTS):
