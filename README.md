@@ -1,111 +1,83 @@
-<div align="center">
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/hero-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/hero-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/hero-light.svg" width="100%" alt="Sumeet Dube, software engineer and Tech Lead in Mumbai, open to paid open source and contract work. I own products end to end, from the first sketch to the server they run on: ideate, architect, build, ship."></picture>
+</p>
 
-# Hey, I'm Sumeet Dube 👋
+<p>
+  <a href="https://sumeetdube.in"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/btn-portfolio-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/btn-portfolio-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/btn-portfolio-light.svg" height="44" alt="Portfolio: sumeetdube.in"></picture></a>&nbsp;
+  <a href="https://www.linkedin.com/in/sumeetdube"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/btn-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/btn-linkedin-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/btn-linkedin-light.svg" height="44" alt="LinkedIn: sumeetdube"></picture></a>&nbsp;
+  <a href="mailto:Sumeetdube7@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/btn-email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/btn-email-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/btn-email-light.svg" height="44" alt="Email: Sumeetdube7@gmail.com"></picture></a>
+</p>
 
-**Software Developer from Mumbai — I ideate, architect, build, and ship.**
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/h-about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/h-about-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/h-about-light.svg" width="100%" alt="01. About me"></picture>
+</p>
 
-[![Portfolio](https://img.shields.io/badge/🌐_Portfolio-sumeetdube.in-00ffc6?style=for-the-badge&labelColor=0f0f0f)](https://sumeetdube.in)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-sumeetdube-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/sumeetdube)
-[![Email](https://img.shields.io/badge/Email-Sumeetdube7@gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:Sumeetdube7@gmail.com)
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/about-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/about-light.svg" width="100%" alt="About Sumeet Dube: software engineer in Mumbai and Tech Lead at Parkomate Solutions (first software hire), leading a team of 6 developers. Shipped PMS, Valet, Sahay and the Parkomate website and CMS with TypeScript, NestJS, Flutter, React and MySQL. Previously interned at Welco Systems, VibeByte Media and DRDL, DRDO. B.Tech in Computer Science (AI & ML), CGPA 9.26, with 2 published ML papers. Contributes to medusa, home-assistant, canvas-kit, wayfinder and librephotos. Open to paid open source and contract work."></picture>
+</p>
 
-<a href="https://sumeetdube.in">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=00FFC6&center=true&vCenter=true&width=520&lines=Software+Developer;Backend+%7C+Frontend+%7C+Mobile+%7C+DevOps;Ideate.+Architect.+Build.+Ship.;Leading+Development+at+Parkomate" alt="Typing SVG" />
-</a>
+I'm the Tech Lead at Parkomate Solutions. I joined as its first software hire, built its first products end to end, and now lead a team of six developers. Before that I interned at DRDO, VibeByte Media and Welco Systems. Outside work I contribute to open source and self-host my side projects on a NAS. I'm open to paid open source and contract work.
 
-![Profile Views](https://komarev.com/ghpvc/?username=dsumeet14&color=00ffc6&style=flat-square&label=Profile+Views)
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/h-now-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/h-now-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/h-now-light.svg" width="100%" alt="02. At Parkomate"></picture>
+</p>
 
-</div>
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/parkomate-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/parkomate-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/parkomate-light.svg" width="100%" alt="At Parkomate Solutions since June 2025: founding engineer, now Tech Lead of a team of 6 developers. I ideate new products, set up the dev wing's structure and workflows, and build internal tools. I started Valet, a multi-site valet system with operator, driver and manager apps, ANPR and payments; I designed its architecture and built the first versions (Flutter, Node.js, MySQL; now Flutter and NestJS on TypeScript with MySQL). I also created PMS, a multi-tenant parking platform handling 1,000+ vehicles a day (Flutter, React, Node TS, MySQL); Sahay, a QR code that reaches the owner through a masked WebRTC call (React Native, React, Node TS, MySQL); and the Parkomate website with a dedicated CMS and admin panel (Next.js, React, Node TS, MySQL)."></picture>
+</p>
 
----
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/h-focus-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/h-focus-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/h-focus-light.svg" width="100%" alt="03. Experience by domain"></picture>
+</p>
 
-I'm a Software Developer who works across the entire stack — backend, frontend, mobile apps, databases, and deployment. I don't just write code; I ideate products from scratch, design the architecture, decide the tech stack, and ship to production. Currently leading software development at **Parkomate Solutions**, where I built the entire platform end-to-end — from system design to live deployment across multiple sites. I also self-host my own infrastructure on a personal NAS because I like owning the full pipeline.
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/domains-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/domains-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/domains-light.svg" width="100%" alt="Experience by domain, with the projects that prove it. Full-stack web: Parkomate site + CMS (Parkomate), Dashboards, live charts (Parkomate), ayurom.com (Freelance), Portfolio + Three.js game (Personal). Backend & data: Multi-tenant PMS API (Parkomate), RFID event ingestion (Welco), Greenfield app backend (Vibebyte), Excel → SQLite pipeline (Drdo). Mobile apps: PMS and Valet apps (Parkomate), Sahay WebRTC calling (Parkomate), Offline plate scanning (Parkomate), Firebase push alerts (Parkomate). AI / ML: EEG eye state, ~95% acc. (Paper), PhotoSense, selfie search (Personal), Waste classifier (VGG16) (College), Multi-agent job search (Personal). DevOps & cloud: Production VPS + RDS (Parkomate), Failover setup, in design (Parkomate), Self-hosted NAS services (Personal), Domain, DNS, HTTPS (Freelance). Reliability & testing: 150 req/s, zero errors (Parkomate), Unit + integration tests (Parkomate), Sentry crash reporting (Parkomate), Duplicate-event handling (Welco)."></picture>
+</p>
 
----
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/h-stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/h-stack-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/h-stack-light.svg" width="100%" alt="04. What I build with"></picture>
+</p>
 
-## 🚗 What I'm Building — Parkomate Solutions
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/stack-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/stack-light.svg" width="100%" alt="Languages: TypeScript, JavaScript, Dart, Python, Java, PHP, C++. Backend: Node.js, NestJS, Express, WebSockets, JWT, MySQL, SQLite. Web: React, Next.js, Three.js, HTML, CSS. Mobile: Flutter, React Native, Firebase, WebRTC, ML Kit. Infra: Linux, Docker, AWS RDS, DigitalOcean, Cloudflare Tunnel, Sentry. Ml: PyTorch, LightGBM, XGBoost, CatBoost, VGG16, CNNs."></picture>
+</p>
 
-Leading software development for a **multi-tenant valet management platform** — ideated the architecture, chose the tech stack, and built it end-to-end:
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/h-oss-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/h-oss-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/h-oss-light.svg" width="100%" alt="05. Open source"></picture>
+</p>
 
-- **System design from scratch** — designed the full architecture covering backend services, mobile app, database schema, and client-server communication
-- Architected for **1,000+ vehicle check-ins/check-outs per site per day** with concurrent client requests
-- **Site-level data isolation** — each location operates as an independent tenant with transactional guarantees
-- Built **REST APIs** managing the full vehicle lifecycle: authentication → check-in → status sync → check-out
-- Real-time state propagation across valet staff, admins, and customer-facing clients
-- Developed the **Flutter mobile app** with on-device ML Kit for offline number plate recognition (zero network dependency for ANPR)
-- **Deployed and maintaining** the full stack on Linux VPS — MySQL, Node.js, subdomain routing, process management
+<p>
+  <a href="https://github.com/medusajs/medusa/pulls?q=is%3Apr+author%3Adsumeet14"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/oss-medusajs-medusa-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/oss-medusajs-medusa-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/oss-medusajs-medusa-light.svg" width="100%" alt="medusajs/medusa, Open-source commerce platform. My pull requests: Warn when webhookSecret is missing (#15684, merged); Replace unmaintained pg-god with direct pg.Pool CREATE DATA… (#15635, merged)."></picture></a>
+  <a href="https://github.com/home-assistant/core/pulls?q=is%3Apr+author%3Adsumeet14"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/oss-home-assistant-core-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/oss-home-assistant-core-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/oss-home-assistant-core-light.svg" width="100%" alt="home-assistant/core, Open-source home automation. My pull requests: Send MCP structured tool results to the model only once (#197837, open); Raise translated errors for failed Hive commands (#197832, open)."></picture></a>
+  <a href="https://github.com/Workday/canvas-kit/pulls?q=is%3Apr+author%3Adsumeet14"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/oss-workday-canvas-kit-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/oss-workday-canvas-kit-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/oss-workday-canvas-kit-light.svg" width="100%" alt="Workday/canvas-kit, Workday's React design system. My pull requests: Add AI disclosure example to Tooltip docs (#4126, merged)."></picture></a>
+  <a href="https://github.com/OneBusAway/wayfinder/pulls?q=is%3Apr+author%3Adsumeet14"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/oss-onebusaway-wayfinder-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/oss-onebusaway-wayfinder-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/oss-onebusaway-wayfinder-light.svg" width="100%" alt="OneBusAway/wayfinder, Transit web app. My pull requests: Add Stop/MapProvider typedefs and type Tier-1 component props (#512, merged)."></picture></a>
+  <a href="https://github.com/LibrePhotos/librephotos/pulls?q=is%3Apr+author%3Adsumeet14"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/oss-librephotos-librephotos-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/oss-librephotos-librephotos-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/oss-librephotos-librephotos-light.svg" width="100%" alt="LibrePhotos/librephotos, Self-hosted photo management. My pull requests: Suggest people to merge (#3446, open); Store each face's det_score, crop sharpness and relative size (#3444, open)."></picture></a>
+</p>
 
----
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/h-work-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/h-work-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/h-work-light.svg" width="100%" alt="06. Projects, client work and research"></picture>
+</p>
 
-## 🏗 Core Stack
+<p>
+  <a href="https://github.com/dsumeet14/job-hunt-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/project-jobhunt-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/project-jobhunt-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/project-jobhunt-light.svg" width="100%" alt="Job Hunt Agent (Open source · claude skill): A Claude skill that turns a CV into a verified, ranked list of 100+ jobs. Six search agents work in parallel across job boards and career pages, and every posting is checked before it lands in an Excel workbook."></picture></a>
+  <a href="https://sumeetdube.in"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/project-interview-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/project-interview-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/project-interview-light.svg" width="50%" alt="Portfolio + AI interview bot (Live · self-hosted): My React portfolio, with an interactive Three.js game and an AI interview bot that handles sessions, prompt orchestration and streamed replies. Runs on my NAS."></picture></a><a href="https://ayurom.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/project-ayurom-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/project-ayurom-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/project-ayurom-light.svg" width="50%" alt="ayurom.com (Freelance): Next.js site for an Ayurvedic clinic, self-hosted on my NAS with managed DNS, HTTPS and Umami analytics. A companion desktop app is in progress."></picture></a>
+  <a href="https://drive.google.com/file/d/1SHw-YN1KWT_8G9RM_2SZ2cXjv2zdQ0Yf/view?usp=sharing"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/project-eeg-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/project-eeg-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/project-eeg-light.svg" width="50%" alt="EEG eye-state detection (Research · icciiot 2023): Benchmarked Random Forest, XGBoost, CatBoost and LightGBM on 14,980 EEG samples. LightGBM reached about 95% accuracy."></picture></a><a href="https://github.com/dsumeet14/Waste-Classification-using-VGG16"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/project-waste-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/project-waste-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/project-waste-light.svg" width="50%" alt="Waste Classifier (College · deep learning): Transfer learning on VGG16 to sort waste images into recyclable and organic."></picture></a>
+</p>
 
-| Domain | Technologies |
-|---|---|
-| **Languages** | Java · Python · C++ · Node.js · PHP |
-| **Backend** | REST APIs · Concurrent Request Handling · MySQL · SQLite |
-| **Frontend & Web** | HTML · CSS · JavaScript |
-| **Mobile** | Flutter · ML Kit (on-device inference) |
-| **Infrastructure** | Linux · Docker · VPS · Cloudflare Tunnel · Self-hosted NAS |
-| **AI/ML** | PyTorch · VGG16 · CNN-based classifiers |
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/h-activity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/h-activity-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/h-activity-light.svg" width="100%" alt="07. On GitHub"></picture>
+</p>
 
----
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/activity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/activity-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/activity-light.svg" width="100%" alt="GitHub contributions, active days and streaks over the last 12 months. Refreshed daily."></picture>
+</p>
 
-## 🧪 Notable Projects
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/output/github-snake-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/output/github-snake.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/output/github-snake.svg" width="100%" alt="A snake eating my GitHub contribution graph"></picture>
+</p>
 
-**🤖 [AI Interview Simulator](https://sumeetdube.in)** — Full-stack interview chatbot with backend session management, prompt orchestration, response streaming, and a polished frontend. Self-hosted on a personal NAS with Docker + Cloudflare Tunnel. Try it live on my portfolio.
+**Open to paid open source and contract work.** If you have a product that needs to go from idea to production, email me at [Sumeetdube7@gmail.com](mailto:Sumeetdube7@gmail.com) or message me on [LinkedIn](https://www.linkedin.com/in/sumeetdube).
 
-**🌐 Freelance — Ayurom LLP** — Delivered a complete website end-to-end per client specs. Self-hosted on a NAS using Docker, managed domain migration, DNS, HTTPS, and Cloudflare Tunnel routing. Currently building a desktop app extension for their platform.
-
-**📊 Flowchart Drawer** — Python automation tool (built at DRDO) that reads structured Excel data, processes it through SQLite, and generates flowchart PDFs for process visualization.
-
-**♻️ Waste Classification (VGG16)** — Deep learning image classifier distinguishing recyclable vs organic waste using transfer learning on CNNs.
-
----
-
-## 📈 GitHub Stats
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./profile/stats-light.svg" />
-  <img alt="GitHub Stats" src="./profile/stats-dark.svg" width="49%" />
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/top-langs-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./profile/top-langs-light.svg" />
-  <img alt="Top Languages" src="./profile/top-langs-dark.svg" width="41%" />
-</picture>
-
-<br/>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=dsumeet14&theme=tokyonight&hide_border=true&background=0f0f0f&ring=00ffc6&fire=00ffc6&currStreakLabel=00ffc6" />
-  <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com?user=dsumeet14&theme=default&hide_border=true" />
-  <img alt="GitHub Streak" src="https://streak-stats.demolab.com?user=dsumeet14&theme=tokyonight&hide_border=true&background=0f0f0f&ring=00ffc6&fire=00ffc6&currStreakLabel=00ffc6" />
-</picture>
-
-</div>
-
----
-
-## 📊 Activity Graph
-
-[![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=dsumeet14&theme=tokyo-night&hide_border=true&bg_color=0f0f0f&color=00ffc6&line=00ffc6&point=ffffff&area=true&area_color=00ffc6)](https://github.com/ashutosh00710/github-readme-activity-graph)
-
----
-
-## 🕹 Contribution Snake
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/output/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/output/github-snake.svg" />
-  <img alt="Snake animation" src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/output/github-snake.svg" />
-</picture>
-
----
-
-<div align="center">
-
-**[🌐 Explore my portfolio & AI interview bot →](https://sumeetdube.in)**
-
-</div>
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/footer-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/footer-light.svg"><img src="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets/footer-light.svg" width="100%" alt="sumeetdube.in, Mumbai"></picture>
+</p>

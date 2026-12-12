@@ -1,58 +1,57 @@
-name: Update Stats Cards
+name: Update activity and open-source cards
+
+# Renders assets/activity-{dark,light}.svg from the contribution calendar and
+# assets/oss-*.svg from my public pull requests to other projects.
+# Uses only the built-in GITHUB_TOKEN (the same data the snake reads).
 
 on:
   schedule:
-    - cron: "0 3 * * *"
+    - cron: "17 3 * * *"
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/stats.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: activity-card
+  cancel-in-progress: true
 
 jobs:
-  build:
+  render:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
 
-      - name: Generate stats card (dark)
-        uses: readme-tools/github-readme-stats-action@v1
+      - uses: actions/setup-python@v5
         with:
-          card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0f0f0f&title_color=00ffc6&include_all_commits=true
-          path: profile/stats-dark.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+          python-version: "3.12"
 
-      - name: Generate stats card (light)
-        uses: readme-tools/github-readme-stats-action@v1
-        with:
-          card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&theme=default&hide_border=true&include_all_commits=true
-          path: profile/stats-light.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install font tooling
+        run: pip install "fonttools[woff]>=4.50"
 
-      - name: Generate top languages card (dark)
-        uses: readme-tools/github-readme-stats-action@v1
-        with:
-          card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&theme=tokyonight&hide_border=true&bg_color=0f0f0f&title_color=00ffc6&langs_count=8
-          path: profile/top-langs-dark.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Render activity card
+        run: python scripts/activity.py "${{ github.repository_owner }}"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Generate top languages card (light)
-        uses: readme-tools/github-readme-stats-action@v1
-        with:
-          card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&theme=default&hide_border=true&langs_count=8
-          path: profile/top-langs-light.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Render open-source rows
+        # A search hiccup should not block the activity card from updating.
+        continue-on-error: true
+        run: python scripts/opensource.py "${{ github.repository_owner }}"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Commit cards
+      - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg
-          git commit -m "Update stats cards [skip ci]" || exit 0
+          git add assets/
+          git diff --cached --quiet && exit 0
+          git commit -m "Update activity and open-source cards [skip ci]"
           git push
