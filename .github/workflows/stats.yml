@@ -26,7 +26,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      # Check out the branch tip, not the commit the run started on: a re-run of
+      # an older run would otherwise rebuild on stale history and fail to push.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v5
         with:
@@ -54,4 +58,9 @@ jobs:
           git add assets/
           git diff --cached --quiet && exit 0
           git commit -m "Update activity and open-source cards [skip ci]"
-          git push
+          # If the branch moved while this ran, replay the card update on top and retry.
+          for attempt in 1 2 3; do
+            git push && exit 0
+            git pull --rebase origin "$GITHUB_REF_NAME" || exit 1
+          done
+          exit 1
