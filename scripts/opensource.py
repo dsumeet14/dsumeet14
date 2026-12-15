@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import re
 import sys
@@ -47,25 +48,46 @@ GAP = 10  # transparent space under each row so stacked rows breathe
 # --------------------------------------------------------------------------
 
 
+def search(kind: str, params: dict, token: str) -> dict:
+    url = f"https://api.github.com/search/{kind}?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={
+        "Authorization": f"bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "profile-opensource-rows",
+    })
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        payload = json.load(resp)
+    if "items" not in payload:
+        raise RuntimeError(f"unexpected search response: {payload.get('message', payload)}")
+    return payload
+
+
 def fetch(login: str, token: str) -> list[dict]:
     q = f"author:{login} type:pr is:public -user:{login}"
     items: list[dict] = []
     for page in range(1, 4):
-        url = "https://api.github.com/search/issues?" + urllib.parse.urlencode(
-            {"q": q, "per_page": 100, "page": page})
-        req = urllib.request.Request(url, headers={
-            "Authorization": f"bearer {token}",
-            "Accept": "application/vnd.github+json",
-            "User-Agent": "profile-opensource-rows",
-        })
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            payload = json.load(resp)
-        if "items" not in payload:
-            raise RuntimeError(f"unexpected search response: {payload.get('message', payload)}")
+        payload = search("issues", {"q": q, "per_page": 100, "page": page}, token)
         items += payload["items"]
         if len(items) >= payload.get("total_count", 0) or not payload["items"]:
             break
     return items
+
+
+def fetch_stats(token: str) -> list[dict]:
+    """Star and fork counts for every repo in REPOS, in one search call."""
+    q = " ".join(f"repo:{r}" for r, _ in REPOS)
+    return search("repositories", {"q": q, "per_page": 100}, token)["items"]
+
+
+def stats_by_repo(items: list[dict]) -> dict[str, tuple[int, int]]:
+    return {i["full_name"].lower(): (i["stargazers_count"], i["forks_count"]) for i in items}
+
+
+def compact(n: int) -> str:
+    """92870 -> 92.9k, 372 -> 372."""
+    if n < 1000:
+        return str(n)
+    return f"{n / 1000:.1f}".removesuffix(".0") + "k"
 
 
 PREFIX = re.compile(r"^[a-z]+(\([^)]*\))?!?:\s*", re.I)
@@ -128,13 +150,32 @@ def open_icon(x, y, colour) -> str:
             f'<path d="M4 4.9v6.2M12 11.1V7a2.5 2.5 0 0 0-2.5-2.5H7.2M8.9 2.8 7.2 4.5l1.7 1.7"/></g>')
 
 
-def row(theme: str, repo: str, desc: str, prs: list[dict]) -> Svg:
+def star_icon(x, y, colour) -> str:
+    pts = []
+    for k in range(10):
+        r = 6.2 if k % 2 == 0 else 2.7
+        a = math.radians(-90 + k * 36)
+        pts.append(f"{6.5 + r * math.cos(a):.2f},{6.8 + r * math.sin(a):.2f}")
+    return (f'<polygon transform="translate({x} {y})" points="{" ".join(pts)}" fill="none" '
+            f'stroke="{colour}" stroke-width="1.3" stroke-linejoin="round"/>')
+
+
+def fork_icon(x, y, colour) -> str:
+    return (f'<g transform="translate({x} {y})" fill="none" stroke="{colour}" stroke-width="1.3" '
+            f'stroke-linecap="round"><circle cx="2.5" cy="2" r="1.6"/><circle cx="10.5" cy="2" r="1.6"/>'
+            f'<circle cx="6.5" cy="12" r="1.6"/>'
+            f'<path d="M2.5 3.6v1.2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V3.6M6.5 6.8v3.6"/></g>')
+
+
+def row(theme: str, repo: str, desc: str, prs: list[dict],
+        stats: tuple[int, int] | None = None) -> Svg:
     if not prs:
         raise ValueError("row() needs at least one pull request")
     n = len(prs)
-    ch = max(104, n * 30 + 52)
+    ch = max(124 if stats else 104, n * 30 + 52)
     summary = ", ".join(f"{p['title']} (#{p['number']}, {p['status']})" for p in prs)
-    s = Svg(W, ch + GAP, f"{repo}, {desc}: {summary}", theme)
+    counts = f", {stats[0]:,} stars and {stats[1]:,} forks" if stats else ""
+    s = Svg(W, ch + GAP, f"{repo}, {desc}{counts}. My pull requests: {summary}", theme)
     t = s.t
     s.rect(0.5, 0.5, W - 1, ch - 1, rx=12, fill=t["panel"], stroke=t["line"])
     s.css.append(
@@ -146,12 +187,23 @@ def row(theme: str, repo: str, desc: str, prs: list[dict]) -> Svg:
 
     # left column: owner / repo / what it is
     owner, name = repo.split("/")
+    # with a stats line the three text lines move up so the block stays centred
+    dy = -10 if stats else 0
     s.add(f'<g class="{s.rise(0.05)}">')
-    ow = s.text(24, cy - 21, owner, font="mono", size=12, fill=t["text3"], tracking=0.04)
-    s.text(24 + ow + 4, cy - 21, "/", font="mono", size=12, fill=t["text3"])
-    s.text(23, cy + 5, fit(name, "sans6", 20, 250), font="sans6", size=20, tracking=-0.01)
-    s.text(24, cy + 27, fit(desc, "sans", 13.5, 250), font="sans", size=13.5, fill=t["text2"])
+    ow = s.text(24, cy - 21 + dy, owner, font="mono", size=12, fill=t["text3"], tracking=0.04)
+    s.text(24 + ow + 4, cy - 21 + dy, "/", font="mono", size=12, fill=t["text3"])
+    s.text(23, cy + 5 + dy, fit(name, "sans6", 20, 250), font="sans6", size=20, tracking=-0.01)
+    s.text(24, cy + 27 + dy, fit(desc, "sans", 13.5, 250), font="sans", size=13.5, fill=t["text2"])
     s.add("</g>")
+    if stats:
+        sy = cy + 40
+        s.add(f'<g class="{s.rise(0.14)}">')
+        x = 24
+        for icon, value in ((star_icon, stats[0]), (fork_icon, stats[1])):
+            s.add(icon(x, sy - 11, t["text3"]))
+            x += 19
+            x += s.text(x, sy, compact(value), font="mono", size=12, fill=t["text2"]) + 18
+        s.add("</g>")
     s.add(f'<line x1="290.5" y1="20" x2="290.5" y2="{ch - 20}" stroke="{t["line"]}"/>')
 
     # right column: one line per pull request. The status pill has one fixed
@@ -198,8 +250,9 @@ def readme(login: str, grouped: dict[str, list[dict]], base: str = "assets") -> 
         if not prs:
             continue
         sl = slug(repo)
-        listed = "; ".join(f"{p['title']} (#{p['number']}, {p['status']})" for p in prs)
-        alt = escape(f"{repo}, {desc}. My pull requests: {listed}.").replace("&#x27;", "'")
+        # Kept generic: the README is static, so naming PRs or their status here
+        # would go stale as soon as one merges or a new one opens.
+        alt = escape(f"My pull requests to {repo} ({desc}).").replace("&#x27;", "'")
         href = f"https://github.com/{repo}/pulls?q=is%3Apr+author%3A{login}"
         lines.append(
             f'  <a href="{href}"><picture><source media="(prefers-color-scheme: dark)" '
@@ -214,6 +267,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("login")
     ap.add_argument("--from-json", help="raw search/issues response saved to a file")
+    ap.add_argument("--stats-json", help="raw search/repositories response saved to a file")
     ap.add_argument("--readme", action="store_true", help="print the README snippet")
     ap.add_argument("--base", default="https://raw.githubusercontent.com/dsumeet14/dsumeet14/main/assets",
                     help="URL the README snippet loads the cards from")
@@ -222,12 +276,18 @@ def main() -> int:
         if args.from_json:
             with open(args.from_json) as fh:
                 items = json.load(fh)["items"]
+            repo_items = []
+            if args.stats_json:
+                with open(args.stats_json) as fh:
+                    repo_items = json.load(fh)["items"]
         else:
             token = os.environ.get("GITHUB_TOKEN")
             if not token:
                 raise RuntimeError("GITHUB_TOKEN is not set")
             items = fetch(args.login, token)
+            repo_items = fetch_stats(token)
         grouped = group(items)
+        stats = stats_by_repo(repo_items)
     except Exception as exc:  # keep the last good rows on any failure
         print(f"opensource: {exc}", file=sys.stderr)
         return 1
@@ -241,7 +301,7 @@ def main() -> int:
             print(f"opensource: {repo}: no merged or open pull requests, nothing rendered")
             continue
         for theme in THEMES:
-            path = row(theme, repo, desc, prs).save(slug(repo))
+            path = row(theme, repo, desc, prs, stats.get(repo.lower())).save(slug(repo))
         print(f"opensource: {repo}: " + ", ".join(f"#{p['number']} {p['status']}" for p in prs)
               + f" -> {path.name.replace('-light', '-{dark,light}')}")
     return 0
