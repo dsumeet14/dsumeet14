@@ -26,7 +26,8 @@ CODE = [
     '  previously: ["Welco Systems", "VibeByte Media", "DRDL, DRDO"],',
     '  education: "B.Tech CS (AI & ML), CGPA 9.26",',
     "  papers: 2, // published ML research",
-    '  openSource: ["medusa", "home-assistant", "canvas-kit", "wayfinder", "librephotos"],',
+    '  openSource: ["medusa", "home-assistant", "vendure",',
+    '               "canvas-kit", "wayfinder", "librephotos"],',
     '  openTo: ["paid open source", "contract work"],',
     "} satisfies Developer;",
 ]
@@ -35,7 +36,7 @@ ALT = ("About Sumeet Dube: software engineer in Mumbai and Tech Lead at Parkomat
        "the Parkomate website and CMS with TypeScript, NestJS, Flutter, React and MySQL. Previously "
        "interned at Welco Systems, VibeByte Media and DRDL, DRDO. B.Tech in Computer Science "
        "(AI & ML), CGPA 9.26, with 2 published ML papers. Contributes to medusa, home-assistant, "
-       "canvas-kit, wayfinder and librephotos. Open to paid open source and contract work.")
+       "vendure, canvas-kit, wayfinder and librephotos. Open to paid open source and contract work.")
 
 # --------------------------------------------------------------------------
 # Layout
