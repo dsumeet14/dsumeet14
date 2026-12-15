@@ -36,8 +36,9 @@ SECTIONS = {  # README order
     "focus": ("03", "DOMAINS", "Experience by domain"),
     "stack": ("04", "STACK", "What I build with"),
     "oss": ("05", "UPSTREAM", "Open source"),
-    "work": ("06", "PROJECTS", "Projects, client work and research"),
-    "activity": ("07", "ACTIVITY", "On GitHub"),
+    "skills": ("06", "CLAUDE SKILLS", "Agents I've published"),
+    "work": ("07", "PROJECTS", "Projects, client work and research"),
+    "activity": ("08", "ACTIVITY", "On GitHub"),
 }
 
 BUTTONS = [
