@@ -38,6 +38,7 @@ REPOS = [
     ("Workday/canvas-kit", "Workday's React design system"),
     ("OneBusAway/wayfinder", "Transit web app"),
     ("LibrePhotos/librephotos", "Self-hosted photo management"),
+    ("vendurehq/vendure", "Headless commerce framework"),
 ]
 
 W = 860
@@ -174,7 +175,7 @@ def row(theme: str, repo: str, desc: str, prs: list[dict],
     n = len(prs)
     ch = max(124 if stats else 104, n * 30 + 52)
     summary = ", ".join(f"{p['title']} (#{p['number']}, {p['status']})" for p in prs)
-    counts = f", {stats[0]:,} stars and {stats[1]:,} forks" if stats else ""
+    counts = f", {compact(stats[0])} stars and {compact(stats[1])} forks" if stats else ""
     s = Svg(W, ch + GAP, f"{repo}, {desc}{counts}. My pull requests: {summary}", theme)
     t = s.t
     s.rect(0.5, 0.5, W - 1, ch - 1, rx=12, fill=t["panel"], stroke=t["line"])

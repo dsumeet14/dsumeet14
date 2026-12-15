@@ -6,7 +6,9 @@ name: Update activity and open-source cards
 
 on:
   schedule:
-    - cron: "17 3 * * *"
+    # Every 3 hours. GitHub often starts scheduled runs hours late or skips
+    # them, so a single daily run could leave a merged PR showing open for a day.
+    - cron: "17 */3 * * *"
   workflow_dispatch:
   push:
     branches: [main]
