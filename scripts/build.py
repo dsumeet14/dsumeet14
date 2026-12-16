@@ -76,12 +76,12 @@ PROJECTS = [
         tags=["LightGBM", "XGBoost", "CatBoost"],
     ),
     dict(
-        slug="waste",
-        kicker="COLLEGE · DEEP LEARNING",
-        title="Waste Classifier",
-        desc="Transfer learning on VGG16 to sort waste images into recyclable "
-             "and organic.",
-        tags=["PyTorch", "VGG16", "CNN"],
+        slug="mammo",
+        kicker="RESEARCH · ICTEAH 2025",
+        title="Mammography CAD review",
+        desc="Co-authored a review of 25+ studies (2018–2023) on pectoral-muscle segmentation "
+             "and BI-RADS classification in breast-cancer screening.",
+        tags=["U-Net", "DenseNet", "CNNs"],
     ),
 ]
 

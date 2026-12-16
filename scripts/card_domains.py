@@ -35,7 +35,7 @@ DOMAINS = [
 ]
 
 ALT = ("Experience by domain, with the projects that prove it. "
-       + " ".join(f"{name}: " + ", ".join(f"{p} ({src.title()})" for p, src in items) + "."
+       + " ".join(f"{name}: " + ", ".join(f"{p} ({ {'VIBEBYTE': 'VibeByte', 'DRDO': 'DRDO'}.get(src, src.title())})" for p, src in items) + "."
                   for _, name, _, items in DOMAINS))
 
 # --------------------------------------------------------------------------
